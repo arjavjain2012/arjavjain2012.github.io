@@ -42,13 +42,13 @@ window.SITE_CONTENT = {
   hero: {
     // Kept as one string for anywhere else that wants the plain sentence
     // (e.g. a future meta-description). The site renders `hookLines` below
-    // instead so the 3 sentences sit on 3 close-to-equal-width lines rather
+    // instead so the intro sits on 3 close-to-equal-width lines rather
     // than wrapping wherever the browser feels like.
-    hook: "I design multi-physics hardware that keeps every constraint in balance. Four Formula Student years, two years at JLR and a summer at Tesla taught me performance lives in that balance. Every design since has been faster than the last.",
+    hook: "I design multi-physics hardware that keeps every constraint in balance, and I carry it from first concept to the test rig and the track. Four Formula Student years, two years at JLR and a summer at Tesla taught me performance lives in that balance.",
     hookLines: [
-      "I design multi-physics hardware that keeps every constraint in balance. Four",
-      "Formula Student years, two years at JLR and a summer at Tesla taught me",
-      "performance lives in that balance. Every design since has been faster than the last."
+      "I design multi-physics hardware that keeps every constraint in balance, and I carry",
+      "it from first concept to the test rig and the track. Four Formula Student years, two",
+      "years at JLR and a summer at Tesla taught me performance lives in that balance."
     ],
     // Box 1 of the stat strip is generated automatically from the Thesis &
     // Publications data (see `theses` below) — it isn't listed here.
