@@ -36,12 +36,8 @@
   // deliberately not touched here — a second copy in script is what let the
   // tab title and the search-result title drift apart.
 
-  // Visitor counter. Only loads once a real GoatCounter site code is set in
-  // meta.analytics (content.js); the code is restricted to letters, digits and
-  // hyphens since it's interpolated into a URL. GoatCounter ignores localhost,
-  // so previewing the site never counts as a visit.
-  (function loadAnalytics() {
-    const code = C.meta.analytics && C.meta.analytics.goatcounter;
+  (function loadStats() {
+    const code = C.meta.stats;
     if (isBlankPlaceholder(code) || !/^[a-z0-9-]+$/i.test(code)) return;
     const s = document.createElement("script");
     s.async = true;
@@ -50,10 +46,7 @@
     document.head.appendChild(s);
   })();
 
-  // Custom events (shown under "events" in the GoatCounter dashboard): which
-  // cards get opened, which documents are downloaded, which links are clicked.
-  // A no-op whenever the counter isn't loaded (placeholder code, blocked by an
-  // ad blocker, or not finished loading yet), so it can never break the page.
+  // Usage events; a no-op whenever stats aren't loaded.
   function track(path, title) {
     try {
       if (window.goatcounter && typeof window.goatcounter.count === "function") {

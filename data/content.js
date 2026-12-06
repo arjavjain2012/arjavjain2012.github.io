@@ -37,11 +37,7 @@ window.SITE_CONTENT = {
     profileImage: "assets/img/profile.jpg",
     university: "University of Illinois Urbana-Champaign",
     universityLogo: "assets/img/logos/uiuc.png",
-    // Visitor counter (GoatCounter: free, no cookies, no consent banner).
-    // Sign up at goatcounter.com, pick a site code, and put just the code here
-    // (for arjav.goatcounter.com that is "arjav"). Left as the placeholder,
-    // no tracking script loads at all. Stats appear at <code>.goatcounter.com.
-    analytics: { goatcounter: "arjav" }
+    stats: "arjav"
   },
 
   hero: {

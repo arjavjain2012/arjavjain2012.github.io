@@ -164,21 +164,6 @@ top. They render as the row of 3 icon links below the About photo — each
 opens `mailto:`, `tel:`, or the URL directly. `meta.github` still exists
 in case you want to bring GitHub back later, but it isn't rendered.
 
-### Visitor counter
-
-`meta.analytics.goatcounter` holds your GoatCounter site code. Create a free
-site at goatcounter.com, put only the code in that field (for
-`arjav.goatcounter.com`, the code is `arjav`), and push. While it still holds
-the "— add ... —" placeholder, no tracking script loads. Your stats are at
-`https://<code>.goatcounter.com`. It sets no cookies and collects no personal
-data; visits from localhost are ignored.
-
-Besides page views, the site sends these events (listed under "events" in
-the GoatCounter dashboard): `open/<card>` for every card or sub-project
-opened, `open/publications`, `download/<file>` for reports and documents,
-`click/email`, `click/phone`, `click/linkedin`, and `outbound/<site>` for any
-other external link. They are sent from `track()` in `main.js`.
-
 ### The Experience timeline bar and cards
 
 The bar above the Work Experience tiles is computed automatically from
