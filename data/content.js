@@ -1034,6 +1034,49 @@ window.SITE_CONTENT = {
   // Sorted most-recent-first by start date.
   projects: [
     {
+      id: "bow-latex-jumper",
+      title: "Bow-and-Latex Jumper: Maximizing Jump Height per Gram",
+      org: "ME 430 Course Project (Group C), UofI",
+      context: "Student Project",
+      period: "Sep 2026 – Dec 2026",
+      image: "assets/img/projects/jumper/hero.jpg",
+      tags: ["Structures & Composites", "Electronics & Controls"],
+      summary: "Designed a ~1 g jumping mechanism that stores energy in latex bands stretched across two bowing FR4 strips, from concept screening and material testing to ANSYS arming and release simulations. Validation builds and jump tests are in progress.",
+      bullets: [
+        "Screened four stored-energy concepts on the same motor-limited force budget and chose the bow-and-latex design, modelled at 0.87 g and 9.3 m/g of jump height per mass against 1.77 g and 2.6 m/g for the coil spring. An energy-to-height model located the design knee, where spring mass is twice the fixed mass, giving 67% of the height ceiling at 89% of the best height per mass.",
+        "Overturned a datasheet-based material ranking with tests: cantilever and mandrel-bend tests measured FR4 at E ≈ 23 GPa and 3.8–4.9% failure strain, about twice the assumed 2.1%, which put it level with or above unidirectional carbon (fails at 1–1.5% strain) on an Ashby spring chart.",
+        "Characterized the latex bands on a hanging-weight rig and fitted a neo-Hookean model (G = 0.22 MPa, R² 0.94) with 85% energy return and 4–6% force loss over 5 minutes, choosing it over a 3-term Yeoh fit (R² 0.98) because the extra terms were near zero.",
+        "Found a failure the sizing model missed through hand tests: double-wrapped bands buckled the strips into an S shape at 12–16× the Euler load, while single wraps at ≈3.4× held the lens shape. Redesigned with 2-ply bonded strips (8× stiffer) and 5 single-wrapped bands at mid-span, sized to stay within the 11.4 N gearbox-limited tendon force.",
+        "Simulated arming and release in ANSYS using beam strips and tension-only band springs built from the measured data: 348 mJ stored at a 0.85 fill factor and 10.0 N peak force, within 1% of the 345 mJ hand calculation, then a transient release predicting 16.9 m/s take-off in 2.43 ms. Release, not arming, sized the strips (589 vs 394 MPa, safety factor 1.49), and about half the kinetic energy went into sideways strip motion."
+      ],
+      metrics: [
+        { label: "Simulated take-off speed", value: "16.9 m/s (ANSYS)" },
+        { label: "Stored energy / fill factor", value: "348 mJ / 0.85" },
+        { label: "Measured FR4 failure strain", value: "3.8–4.9% (2× datasheet)" }
+      ],
+      gallery: [
+        { image: "assets/img/projects/jumper/concept.png", caption: "Design concept: strips straight at rest and bowed when armed, with latex bands across the gap and a tendon winch on the base", imageFit: "contain" },
+        { image: "assets/img/projects/jumper/single-wrap-lens.jpg", caption: "Single-wrapped band: the strips open into the intended lens shape", imageFit: "contain" },
+        { image: "assets/img/projects/jumper/double-wrap-buckling.jpg", caption: "Double-wrapped band: the strips fold into an S shape, which set the single-wrap rule", imageFit: "contain" },
+        { image: "assets/img/projects/jumper/energy-knee.png", caption: "Energy-to-height model: jump height and height per mass against stored energy, with the design knee marked", imageFit: "contain" },
+        { image: "assets/img/projects/jumper/ashby-spring-chart.png", caption: "Ashby spring chart: measured FR4 sits at the top of the glass-fiber band", imageFit: "contain" },
+        { image: "assets/img/projects/jumper/rubber-band-rig.jpg", caption: "Hanging-weight rig for the latex force–stretch tests", imageFit: "contain" },
+        { image: "assets/img/projects/jumper/rubber-band-curve.png", caption: "Latex force–stretch: loading, unloading and a 5-minute hold", imageFit: "contain" },
+        { image: "assets/img/projects/jumper/neo-hookean-fit.png", caption: "Neo-Hookean fit to the band data, G = 0.22 MPa", imageFit: "contain" },
+        { image: "assets/img/projects/jumper/fr4-weave.jpg", caption: "FR4 sheet with an unbalanced weave, so strips are cut along the dominant yarns" },
+        { image: "assets/img/projects/jumper/fr4-cantilever-unloaded.jpg", caption: "FR4 cantilever stiffness test, unloaded", imageFit: "contain" },
+        { image: "assets/img/projects/jumper/fr4-cantilever-loaded.jpg", caption: "Same strip loaded with a T-nut, giving E ≈ 23 GPa", imageFit: "contain" },
+        { image: "assets/img/projects/jumper/ansys-force-stroke.png", caption: "ANSYS arming: tip force against stroke, peaking at 10.0 N under the 11.4 N motor limit", imageFit: "contain" },
+        { image: "assets/img/projects/jumper/ansys-stress-arming.png", caption: "ANSYS arming: combined stress at full stroke, 394 MPa maximum" },
+        { image: "assets/img/projects/jumper/ansys-deformation.png", caption: "ANSYS: the armed 2-ply bow with 5 bands at 40.8 mm stroke" },
+        { image: "assets/img/projects/jumper/ansys-release-force.png", caption: "ANSYS release: foot reaction force over time, used to find take-off" }
+      ],
+      tools: [
+        { name: "ANSYS Mechanical (APDL)" },
+        { name: "MS Office" }
+      ]
+    },
+    {
       id: "cold-plate-ml",
       title: "Gradient-Boosted Surrogate Models for EV Battery Cold-Plate CFD",
       org: "Applied Heat Transfer Course Project, UofI",

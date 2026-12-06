@@ -526,6 +526,11 @@
 
   const metricsRow = (ms) => ms && ms.length ? `<div class="metric-row">${ms.map(metricHtml).join("")}</div>` : "";
   const shortTitle = (s) => s.length > 32 ? s.slice(0, 30) + "…" : s;
+  // Click-to-enlarge photo grid used by sub-project and featured-project pages.
+  const galleryHtml = (items, altFallback) => `
+      <h4 class="detail-sub">Gallery</h4>
+      <div class="tile-grid">${items.map((g) => `
+        <figure class="gallery-item${g.imageFit === "contain" ? " gallery-item-contain" : ""}"><div class="gallery-img-wrap"><img src="${esc(g.image)}" alt="${esc(g.caption || altFallback)}" loading="lazy">${ZOOM_ICON_BADGE}</div>${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`;
 
   // Sub-project detail: two independent boxes side by side — the left one
   // is the parent car's own full detail (reusing projectDetail(p) as-is,
@@ -552,10 +557,7 @@
       ${toolsHtml(s.writeup.tools, "chip")}` : `
       <h4 class="detail-sub">Development highlights</h4>
       <ul class="detail-list">${(s.bullets || []).map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`}
-      ${(s.gallery && s.gallery.length) ? `
-      <h4 class="detail-sub">Gallery</h4>
-      <div class="tile-grid">${s.gallery.map((g) => `
-        <figure class="gallery-item${g.imageFit === "contain" ? " gallery-item-contain" : ""}"><div class="gallery-img-wrap"><img src="${esc(g.image)}" alt="${esc(g.caption || s.title)}" loading="lazy">${ZOOM_ICON_BADGE}</div>${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join("")}</div>` : ""}
+      ${(s.gallery && s.gallery.length) ? galleryHtml(s.gallery, s.title) : ""}
     `;
     wireGalleryLightboxes(projectCol);
 
@@ -660,6 +662,7 @@
       const h = el("h4", "detail-sub", "Development highlights");
       const ul = el("ul", "detail-list", p.bullets.map((b) => `<li>${esc(b)}</li>`).join(""));
       box.appendChild(h); box.appendChild(ul);
+      if (p.gallery && p.gallery.length) box.insertAdjacentHTML("beforeend", galleryHtml(p.gallery, p.title));
     }
     if (p.links && p.links.length) box.appendChild(el("div", "project-links", p.links.map(linkHtml).join("")));
     const toolList = [...(p.tools || []), ...subprojectToolRollup(p)];
