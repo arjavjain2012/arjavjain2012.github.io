@@ -36,12 +36,18 @@ window.SITE_CONTENT = {
     github: "— add your GitHub profile URL —",
     profileImage: "assets/img/profile.jpg",
     university: "University of Illinois Urbana-Champaign",
-    universityLogo: "assets/img/logos/uiuc.png"
+    universityLogo: "assets/img/logos/uiuc.png",
+    // Visitor counter (GoatCounter: free, no cookies, no consent banner).
+    // Sign up at goatcounter.com, pick a site code, and put just the code here
+    // (for arjav.goatcounter.com that is "arjav"). Left as the placeholder,
+    // no tracking script loads at all. Stats appear at <code>.goatcounter.com.
+    analytics: { goatcounter: "arjav" }
   },
 
   hero: {
-    // Kept as one string for anywhere else that wants the plain sentence
-    // (e.g. a future meta-description). The site renders `hookLines` below
+    // Kept as one string for anywhere else that wants the plain sentence.
+    // The page title and meta description are NOT generated from this; they
+    // are written once in index.html — review them when this changes. The site renders `hookLines` below
     // instead so the intro sits on 3 close-to-equal-width lines rather
     // than wrapping wherever the browser feels like.
     hook: "I design multi-physics hardware that keeps every constraint in balance, and I carry it from first concept to the test rig and the track. Four Formula Student years, two years at JLR and a summer at Tesla taught me performance lives in that balance.",

@@ -151,12 +151,27 @@ Edit `meta.role`, `hero.hook`, and `about.paragraphs` near the top of the
 file. `hero.hook` is the one big sentence under your name in the hero —
 keep it to roughly 3 lines at desktop width, or it'll wrap awkwardly.
 
+The browser-tab title and the search/link-preview description are **not** in
+`content.js`: they live only in the `<title>` and `<meta name="description">`
+tags at the top of `index.html`, and no script overrides them. If you change
+your headline or intro, update those two tags by hand too (keep the
+description under about 155 characters).
+
 ### Update contact info
 
 `email`, `phone`, and `linkedin` are in the `meta: { ... }` block near the
 top. They render as the row of 3 icon links below the About photo — each
 opens `mailto:`, `tel:`, or the URL directly. `meta.github` still exists
 in case you want to bring GitHub back later, but it isn't rendered.
+
+### Visitor counter
+
+`meta.analytics.goatcounter` holds your GoatCounter site code. Create a free
+site at goatcounter.com, put only the code in that field (for
+`arjav.goatcounter.com`, the code is `arjav`), and push. While it still holds
+the "— add ... —" placeholder, no tracking script loads. Your stats are at
+`https://<code>.goatcounter.com`. It sets no cookies and collects no personal
+data; visits from localhost are ignored.
 
 ### The Experience timeline bar and cards
 

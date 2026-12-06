@@ -32,7 +32,23 @@
   const isBlankPlaceholder = (v) => !v || /^—.*—$/.test(String(v).trim());
 
   /* ---------------- Meta / Nav ---------------- */
-  document.title = `${C.meta.name} — ${C.meta.role}`;
+  // The page <title> and meta description are set once, in index.html, and
+  // deliberately not touched here — a second copy in script is what let the
+  // tab title and the search-result title drift apart.
+
+  // Visitor counter. Only loads once a real GoatCounter site code is set in
+  // meta.analytics (content.js); the code is restricted to letters, digits and
+  // hyphens since it's interpolated into a URL. GoatCounter ignores localhost,
+  // so previewing the site never counts as a visit.
+  (function loadAnalytics() {
+    const code = C.meta.analytics && C.meta.analytics.goatcounter;
+    if (isBlankPlaceholder(code) || !/^[a-z0-9-]+$/i.test(code)) return;
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://gc.zgo.at/count.js";
+    s.dataset.goatcounter = `https://${code}.goatcounter.com/count`;
+    document.head.appendChild(s);
+  })();
 
   $("#navToggle").addEventListener("click", () => {
     $("#navLinks").classList.toggle("open");
