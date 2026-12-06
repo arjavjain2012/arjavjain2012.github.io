@@ -50,6 +50,36 @@
     document.head.appendChild(s);
   })();
 
+  // Custom events (shown under "events" in the GoatCounter dashboard): which
+  // cards get opened, which documents are downloaded, which links are clicked.
+  // A no-op whenever the counter isn't loaded (placeholder code, blocked by an
+  // ad blocker, or not finished loading yet), so it can never break the page.
+  function track(path, title) {
+    try {
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({ path, title: title || path, event: true });
+      }
+    } catch (e) {}
+  }
+  // Links: contact, documents/reports and any outbound site, caught for the
+  // whole page (modal included) from one listener.
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href") || "";
+    if (/^mailto:/i.test(href)) return track("click/email", "Clicked email");
+    if (/^tel:/i.test(href)) return track("click/phone", "Clicked phone");
+    if (/linkedin\.com/i.test(href)) return track("click/linkedin", "Clicked LinkedIn");
+    if (/^assets\/docs\//i.test(href)) {
+      const file = decodeURIComponent(href.split("/").pop());
+      return track("download/" + file, "Opened document: " + file);
+    }
+    if (/^https?:\/\//i.test(href) && new URL(href, location.href).origin !== location.origin) {
+      const u = new URL(href);
+      track("outbound/" + u.hostname, "Outbound link: " + u.hostname + u.pathname);
+    }
+  }, true);
+
   $("#navToggle").addEventListener("click", () => {
     $("#navLinks").classList.toggle("open");
   });
@@ -150,6 +180,7 @@
   function openPopover() {
     if (!statPopover.firstChild) renderPubPopover();
     statPopover.setAttribute("aria-hidden", "false");
+    track("open/publications", "Opened publications list");
     pubStat.classList.add("active");
     void statPopover.offsetHeight; // commit the collapsed state before opening
     statPopover.classList.add("open");
@@ -258,6 +289,10 @@
     view.secondaryRect = secondaryTile ? thumbnailRect(secondaryTile) : null;
     view.secondaryClone = secondaryTile ? cloneThumbnail(secondaryTile) : null;
     stack.push(view);
+    // Full trail (parent > sub-project) so identically named sub-projects on
+    // different cars stay distinct in the stats.
+    const trail = stack.map((v) => v.crumb).join(" > ");
+    track("open/" + trail, "Opened card: " + trail);
     modal.hidden = false;
     document.body.classList.add("modal-open");
     history.pushState({ modalDepth: stack.length }, "");
