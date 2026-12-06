@@ -1076,10 +1076,10 @@ window.SITE_CONTENT = {
       ],
       videosHeading: "ANSYS animations",
       videos: [
-        { video: "assets/img/projects/jumper/videos/compression.mp4", caption: "Arming (Sim 1): total deformation as the bow is pulled down to 40.8 mm" },
-        { video: "assets/img/projects/jumper/videos/compression2.mp4", caption: "Arming (Sim 1): combined stress over the same stroke, 394 MPa at full stroke" },
-        { video: "assets/img/projects/jumper/videos/extension.mp4", caption: "Release (Sim 2): total deformation over the 8 ms release, slowed down" },
-        { video: "assets/img/projects/jumper/videos/extension2.mp4", caption: "Release (Sim 2): combined stress, 589 MPa peak up to take-off" }
+        { video: "assets/img/projects/jumper/videos/arming-deformation.mp4", caption: "Arming (Sim 1): total deformation as the bow is pulled down to 40.8 mm" },
+        { video: "assets/img/projects/jumper/videos/arming-stress.mp4", caption: "Arming (Sim 1): combined stress over the same stroke, 394 MPa at full stroke" },
+        { video: "assets/img/projects/jumper/videos/release-deformation.mp4", caption: "Release (Sim 2): total deformation over the 8 ms release, slowed down" },
+        { video: "assets/img/projects/jumper/videos/release-stress.mp4", caption: "Release (Sim 2): combined stress, 589 MPa peak up to take-off (the colour scale also covers motion after take-off)" }
       ],
       tools: [
         { name: "ANSYS Mechanical (APDL)" },
