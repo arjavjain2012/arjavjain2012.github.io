@@ -54,6 +54,9 @@
       }
     } catch (e) {}
   }
+  document.addEventListener("play", (e) => {
+    if (e.target.tagName === "VIDEO") track("play/" + decodeURIComponent((e.target.getAttribute("src") || "").split("/").pop().split("#")[0]), "Played video");
+  }, true);
   // Links: contact, documents/reports and any outbound site, caught for the
   // whole page (modal included) from one listener.
   document.addEventListener("click", (e) => {
@@ -453,11 +456,14 @@
   // already animated; any other popstate is the browser/phone back button, and
   // gets the same collapse animation before the view changes.
   let selfNav = false;
+  // A closed card's content stays in the DOM, so stop any video still playing.
+  const pauseModalVideos = () => modalBody.querySelectorAll("video").forEach((v) => v.pause());
   function closeModal() {
     if (modal.hidden) return;
     const top = stack[stack.length - 1];
     const depth = stack.length;
     const finish = () => {
+      pauseModalVideos();
       modal.hidden = true;
       document.body.classList.remove("modal-open");
       stack = [];
@@ -508,6 +514,7 @@
       panel.style.opacity = "1";
       panel.style.pointerEvents = "";
     } else {
+      pauseModalVideos();
       modal.hidden = true;
       document.body.classList.remove("modal-open");
       stack = [];
@@ -526,6 +533,12 @@
 
   const metricsRow = (ms) => ms && ms.length ? `<div class="metric-row">${ms.map(metricHtml).join("")}</div>` : "";
   const shortTitle = (s) => s.length > 32 ? s.slice(0, 30) + "…" : s;
+  // Playable clips (native controls, so fullscreen comes for free). Nothing but
+  // the first frame's metadata loads until a visitor presses play.
+  const videosHtml = (items, heading) => `
+      <h4 class="detail-sub">${esc(heading || "Videos")}</h4>
+      <div class="video-grid">${items.map((v) => `
+        <figure class="video-item"><video controls preload="metadata" playsinline src="${esc(v.video)}#t=0.1"></video>${v.caption ? `<figcaption>${esc(v.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`;
   // Click-to-enlarge photo grid used by sub-project and featured-project pages.
   const galleryHtml = (items, altFallback) => `
       <h4 class="detail-sub">Gallery</h4>
@@ -663,6 +676,7 @@
       const ul = el("ul", "detail-list", p.bullets.map((b) => `<li>${esc(b)}</li>`).join(""));
       box.appendChild(h); box.appendChild(ul);
       if (p.gallery && p.gallery.length) box.insertAdjacentHTML("beforeend", galleryHtml(p.gallery, p.title));
+      if (p.videos && p.videos.length) box.insertAdjacentHTML("beforeend", videosHtml(p.videos, p.videosHeading));
     }
     if (p.links && p.links.length) box.appendChild(el("div", "project-links", p.links.map(linkHtml).join("")));
     const toolList = [...(p.tools || []), ...subprojectToolRollup(p)];

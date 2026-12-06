@@ -1039,7 +1039,7 @@ window.SITE_CONTENT = {
       org: "ME 430 Course Project (Group C), UofI",
       context: "Student Project",
       period: "Sep 2026 – Dec 2026",
-      image: "assets/img/projects/jumper/hero.jpg",
+      image: "assets/img/projects/jumper/thumb.jpg",
       tags: ["Structures & Composites", "Electronics & Controls"],
       summary: "Designed a ~1 g jumping mechanism that stores energy in latex bands stretched across two bowing FR4 strips, from concept screening and material testing to ANSYS arming and release simulations. Validation builds and jump tests are in progress.",
       bullets: [
@@ -1056,8 +1056,8 @@ window.SITE_CONTENT = {
       ],
       gallery: [
         { image: "assets/img/projects/jumper/concept.png", caption: "Design concept: strips straight at rest and bowed when armed, with latex bands across the gap and a tendon winch on the base", imageFit: "contain" },
-        { image: "assets/img/projects/jumper/single-wrap-lens.jpg", caption: "Single-wrapped band: the strips open into the intended lens shape", imageFit: "contain" },
-        { image: "assets/img/projects/jumper/double-wrap-buckling.jpg", caption: "Double-wrapped band: the strips fold into an S shape, which set the single-wrap rule", imageFit: "contain" },
+        { image: "assets/img/projects/jumper/bow-armed.jpg", caption: "Armed bow: the strips open into a lens with the latex bands stacked at mid-span", imageFit: "contain" },
+        { image: "assets/img/projects/jumper/bow-rest.jpg", caption: "Strips held nearly straight with a latex band wrapped around both", imageFit: "contain" },
         { image: "assets/img/projects/jumper/energy-knee.png", caption: "Energy-to-height model: jump height and height per mass against stored energy, with the design knee marked", imageFit: "contain" },
         { image: "assets/img/projects/jumper/ashby-spring-chart.png", caption: "Ashby spring chart: measured FR4 sits at the top of the glass-fiber band", imageFit: "contain" },
         { image: "assets/img/projects/jumper/rubber-band-rig.jpg", caption: "Hanging-weight rig for the latex force–stretch tests", imageFit: "contain" },
@@ -1070,6 +1070,16 @@ window.SITE_CONTENT = {
         { image: "assets/img/projects/jumper/ansys-stress-arming.png", caption: "ANSYS arming: combined stress at full stroke, 394 MPa maximum" },
         { image: "assets/img/projects/jumper/ansys-deformation.png", caption: "ANSYS: the armed 2-ply bow with 5 bands at 40.8 mm stroke" },
         { image: "assets/img/projects/jumper/ansys-release-force.png", caption: "ANSYS release: foot reaction force over time, used to find take-off" }
+      ],
+      links: [
+        { label: "Project documentation", url: "assets/docs/bow-latex-jumper-documentation.pptx" }
+      ],
+      videosHeading: "ANSYS animations",
+      videos: [
+        { video: "assets/img/projects/jumper/videos/compression.mp4", caption: "Arming (Sim 1): total deformation as the bow is pulled down to 40.8 mm" },
+        { video: "assets/img/projects/jumper/videos/compression2.mp4", caption: "Arming (Sim 1): combined stress over the same stroke, 394 MPa at full stroke" },
+        { video: "assets/img/projects/jumper/videos/extension.mp4", caption: "Release (Sim 2): total deformation over the 8 ms release, slowed down" },
+        { video: "assets/img/projects/jumper/videos/extension2.mp4", caption: "Release (Sim 2): combined stress, 589 MPa peak up to take-off" }
       ],
       tools: [
         { name: "ANSYS Mechanical (APDL)" },
