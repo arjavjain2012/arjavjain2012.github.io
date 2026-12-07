@@ -31,7 +31,10 @@
 .chapter-head { display: flex; align-items: center; gap: 6px 16px; padding: 15px 20px; cursor: pointer; list-style: none; }
 .chapter-head::-webkit-details-marker { display: none; }
 .chapter-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.chapter-title { margin: 0; flex: 1; min-width: 0; font-family: var(--display); font-weight: 500; font-size: 18px; line-height: 1.35; }
+.chapter-headtext { flex: 1; min-width: 0; }
+.chapter-title { margin: 0; font-family: var(--display); font-weight: 500; font-size: 18px; line-height: 1.35; }
+.chapter-teaser { margin: 4px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--text-faint); }
+.chapter[open] .chapter-teaser { display: none; }
 .chapter-meta { font-family: var(--mono); font-size: 11.5px; color: var(--text-faint); white-space: nowrap; }
 .chapter-chev { flex: none; width: 8px; height: 8px; margin: 0 4px 3px 2px; border-right: 2px solid var(--text-faint); border-bottom: 2px solid var(--text-faint); transform: rotate(45deg); transition: transform 0.2s ease; }
 .chapter[open] > .chapter-head .chapter-chev { transform: rotate(-135deg); margin-bottom: -3px; }
@@ -42,9 +45,12 @@
 .chapter-field p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--text-dim); max-width: 68ch; }
 .chapter-field ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.6; color: var(--text-dim); max-width: 68ch; }
 .chapter-holds { display: block; font-size: 13px; color: var(--text-faint); }
-.chapter-fig { margin: 18px 0 0; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
-.chapter-fig img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
-.chapter-fig figcaption { margin-top: 10px; font-size: 13px; line-height: 1.5; color: #4a5565; text-align: center; }
+.chapter-figs { display: grid; gap: 14px; margin: 14px 0 6px; }
+.chapter-figs-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.chapter-fig { margin: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; overflow: hidden; }
+.chapter-fig img { display: block; width: 100%; height: auto; flex: 1; object-fit: contain; }
+.chapter-fig figcaption { padding: 8px 12px 10px; border-top: 1px solid #e3e8ee; font-size: 12.5px; line-height: 1.45; color: #3f4b5c; }
+.chapter-fig-credit { display: block; margin-top: 2px; font-size: 11px; color: #7a8696; }
 
 @media (max-width: 620px) {
   .book-head { grid-template-columns: minmax(0, 1fr); gap: 18px; }
@@ -53,4 +59,5 @@
   .chapter-body { padding: 2px 16px 18px; }
   .chapter-title { font-size: 16.5px; }
   .chapter-field p, .chapter-field ul { font-size: 15px; }
+  .chapter-figs-2 { grid-template-columns: minmax(0, 1fr); }
 }

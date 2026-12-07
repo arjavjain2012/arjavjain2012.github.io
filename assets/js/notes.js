@@ -28,21 +28,26 @@
   function chapterHtml(bookId, c) {
     const slug = chapterSlug(c);
     const rules = (c.rules_of_thumb || []).filter((r) => has(typeof r === "object" && r ? r.rule : r));
-    const fig = c.figure && has(c.figure.src) ? c.figure : null;
+    // One or two figures per chapter: `figures: [...]`, or a single `figure: {...}`.
+    const figs = (c.figures || (c.figure ? [c.figure] : [])).filter((f) => f && has(f.src));
+    const figHtml = (f) => `<figure class="chapter-fig"><img src="${esc(f.src)}" alt="${esc(f.alt || f.caption || "")}" loading="lazy">${has(f.caption) || has(f.credit) ? `<figcaption>${has(f.caption) ? fmt(f.caption) : ""}${has(f.credit) ? `<span class="chapter-fig-credit">${esc(f.credit)}</span>` : ""}</figcaption>` : ""}</figure>`;
     // A native drop-down: only the title row shows until the chapter is opened.
     return `<details class="chapter" id="reading-${esc(bookId)}-${esc(slug)}" data-slug="${esc(slug)}">
       <summary class="chapter-head">
-        <h3 class="chapter-title">${fmt(c.title || "")}</h3>
+        <div class="chapter-headtext">
+          <h3 class="chapter-title">${fmt(c.title || "")}</h3>
+          ${has(c.teaser) ? `<p class="chapter-teaser">${fmt(c.teaser)}</p>` : ""}
+        </div>
         ${has(c.date_read) ? `<span class="chapter-meta">Read ${esc(readDate(c.date_read))}</span>` : ""}
         <span class="chapter-chev" aria-hidden="true"></span>
       </summary>
       <div class="chapter-body">
+      ${figs.length ? `<div class="chapter-figs chapter-figs-${Math.min(figs.length, 2)}">${figs.map(figHtml).join("")}</div>` : ""}
       ${has(c.big_idea) ? field("Big idea", `<p>${fmt(c.big_idea)}</p>`) : ""}
       ${has(c.surprised_me) ? field("What surprised me", `<p>${fmt(c.surprised_me)}</p>`) : ""}
       ${has(c.in_practice) ? field("In practice", `<p>${fmt(c.in_practice)}</p>`) : ""}
       ${rules.length ? field(rules.length > 1 ? "Rules of thumb" : "Rule of thumb", `<ul>${rules.map(ruleHtml).join("")}</ul>`) : ""}
       ${has(c.open_question) ? field("Open question", `<p>${fmt(c.open_question)}</p>`) : ""}
-      ${fig ? `<figure class="chapter-fig"><img src="${esc(fig.src)}" alt="${esc(fig.alt || fig.caption || "")}" loading="lazy">${has(fig.caption) ? `<figcaption>${fmt(fig.caption)}</figcaption>` : ""}</figure>` : ""}
       </div>
     </details>`;
   }
