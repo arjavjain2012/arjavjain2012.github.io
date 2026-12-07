@@ -2,8 +2,8 @@
  * lives in data/notes.js; this file only knows how to draw it. */
 (function () {
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  // Escapes, then allows **bold** only.
-  const fmt = (text) => esc(text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  // Escapes, then allows **bold** and *italic* only.
+  const fmt = (text) => esc(text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>");
 
   // Every field is optional: a blank or missing one is left out entirely, label included.
   const has = (v) => v != null && String(v).trim() !== "";
@@ -29,20 +29,22 @@
     const slug = chapterSlug(c);
     const rules = (c.rules_of_thumb || []).filter((r) => has(typeof r === "object" && r ? r.rule : r));
     const fig = c.figure && has(c.figure.src) ? c.figure : null;
-    return `<article class="chapter" id="reading-${esc(bookId)}-${esc(slug)}" data-slug="${esc(slug)}">
-      <header class="chapter-head">
+    // A native drop-down: only the title row shows until the chapter is opened.
+    return `<details class="chapter" id="reading-${esc(bookId)}-${esc(slug)}" data-slug="${esc(slug)}">
+      <summary class="chapter-head">
         <h3 class="chapter-title">${fmt(c.title || "")}</h3>
-        <div class="chapter-meta">
-          ${has(c.date_read) ? `<span class="chapter-date">Read ${esc(readDate(c.date_read))}</span>` : ""}
-        </div>
-      </header>
+        ${has(c.date_read) ? `<span class="chapter-meta">Read ${esc(readDate(c.date_read))}</span>` : ""}
+        <span class="chapter-chev" aria-hidden="true"></span>
+      </summary>
+      <div class="chapter-body">
       ${has(c.big_idea) ? field("Big idea", `<p>${fmt(c.big_idea)}</p>`) : ""}
       ${has(c.surprised_me) ? field("What surprised me", `<p>${fmt(c.surprised_me)}</p>`) : ""}
       ${has(c.in_practice) ? field("In practice", `<p>${fmt(c.in_practice)}</p>`) : ""}
       ${rules.length ? field(rules.length > 1 ? "Rules of thumb" : "Rule of thumb", `<ul>${rules.map(ruleHtml).join("")}</ul>`) : ""}
       ${has(c.open_question) ? field("Open question", `<p>${fmt(c.open_question)}</p>`) : ""}
       ${fig ? `<figure class="chapter-fig"><img src="${esc(fig.src)}" alt="${esc(fig.alt || fig.caption || "")}" loading="lazy">${has(fig.caption) ? `<figcaption>${fmt(fig.caption)}</figcaption>` : ""}</figure>` : ""}
-    </article>`;
+      </div>
+    </details>`;
   }
 
   window.NotesRender = { chapterHtml, chapterSlug };
