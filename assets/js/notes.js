@@ -1,0 +1,50 @@
+/* Chapter-entry renderer for the Paddock Library (reading notes). Content
+ * lives in data/notes.js; this file only knows how to draw it. */
+(function () {
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  // Escapes, then allows **bold** only.
+  const fmt = (text) => esc(text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+
+  // Every field is optional: a blank or missing one is left out entirely, label included.
+  const has = (v) => v != null && String(v).trim() !== "";
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const readDate = (d) => {
+    const m = /^(\d{4})-(\d{2})$/.exec(String(d).trim());
+    return m && MONTHS[+m[2] - 1] ? `${MONTHS[+m[2] - 1]} ${m[1]}` : String(d).trim();
+  };
+  // "Ch. 4: Design for Body Bending" -> "ch-4"; anything else -> a slug of the title.
+  function chapterSlug(c) {
+    if (has(c.slug)) return String(c.slug).trim();
+    const t = String(c.title || "");
+    const m = /^\s*ch(?:apter|\.)?\s*(\d+[a-z]?)/i.exec(t);
+    return m ? "ch-" + m[1].toLowerCase() : t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+  const field = (label, inner) => `<div class="chapter-field"><h4 class="chapter-label">${label}</h4>${inner}</div>`;
+  // A rule is a plain string, or { rule, holds } when its conditions are written separately.
+  const ruleHtml = (r) => typeof r === "object" && r
+    ? `<li>${fmt(r.rule || "")}${has(r.holds) ? ` <span class="chapter-holds">Holds when: ${fmt(r.holds)}</span>` : ""}</li>`
+    : `<li>${fmt(r)}</li>`;
+
+  function chapterHtml(bookId, c) {
+    const slug = chapterSlug(c);
+    const rules = (c.rules_of_thumb || []).filter((r) => has(typeof r === "object" && r ? r.rule : r));
+    const fig = c.figure && has(c.figure.src) ? c.figure : null;
+    return `<article class="chapter" id="reading-${esc(bookId)}-${esc(slug)}" data-slug="${esc(slug)}">
+      <header class="chapter-head">
+        <h3 class="chapter-title">${fmt(c.title || "")}</h3>
+        <div class="chapter-meta">
+          ${has(c.date_read) ? `<span class="chapter-date">Read ${esc(readDate(c.date_read))}</span>` : ""}
+          <a class="chapter-link" href="#reading/${esc(bookId)}/${esc(slug)}" aria-label="Link to this chapter's notes">Link</a>
+        </div>
+      </header>
+      ${has(c.big_idea) ? field("Big idea", `<p>${fmt(c.big_idea)}</p>`) : ""}
+      ${has(c.surprised_me) ? field("What surprised me", `<p>${fmt(c.surprised_me)}</p>`) : ""}
+      ${has(c.in_practice) ? field("In practice", `<p>${fmt(c.in_practice)}</p>`) : ""}
+      ${rules.length ? field(rules.length > 1 ? "Rules of thumb" : "Rule of thumb", `<ul>${rules.map(ruleHtml).join("")}</ul>`) : ""}
+      ${has(c.open_question) ? field("Open question", `<p>${fmt(c.open_question)}</p>`) : ""}
+      ${fig ? `<figure class="chapter-fig"><img src="${esc(fig.src)}" alt="${esc(fig.alt || fig.caption || "")}" loading="lazy">${has(fig.caption) ? `<figcaption>${fmt(fig.caption)}</figcaption>` : ""}</figure>` : ""}
+    </article>`;
+  }
+
+  window.NotesRender = { chapterHtml, chapterSlug };
+})();

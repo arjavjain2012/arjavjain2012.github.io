@@ -1394,13 +1394,103 @@
     awardList.appendChild(li);
   });
 
-  /* ---------------- Learnings ---------------- */
+  /* ---------------- Paddock Library ---------------- */
   const learningsGrid = $("#learningsGrid");
-  (C.learnings || []).forEach((l) => {
-    const block = el("div", "learning-item");
-    block.innerHTML = `<h4>${esc(l.title)}</h4><p>${esc(l.text)}</p>`;
-    learningsGrid.appendChild(block);
+  const filled = (v) => v != null && String(v).trim() !== "";
+  // Subtle one-liner beside the section title; the existing email is the contact method.
+  const learningsNote = $("#learningsNote");
+  if (learningsNote) {
+    if (isBlankPlaceholder(C.meta.email)) learningsNote.hidden = true;
+    else learningsNote.innerHTML = `<a href="mailto:${esc(C.meta.email)}">Full study notes available on request</a>`;
+  }
+  // A book's chapters (the reading-notes template) live in data/notes.js,
+  // rendered by notes.js. A book with none just shows its credit; nothing is
+  // invented for it.
+  const chaptersOf = (l) => ((window.NOTES && window.NOTES[l.id]) || {}).chapters || [];
+  const coveredCount = (l) => chaptersOf(l).length;
+  const bookCredit = (l) => [l.author, l.edition, l.year].filter(filled).map(esc).join(" · ");
+  const bookHash = (l, slug) => "#reading/" + l.id + (slug ? "/" + slug : "");
+
+  function scrollToChapter(slug, smooth) {
+    const n = modalBody.querySelector('.chapter[data-slug="' + CSS.escape(slug) + '"]');
+    if (!n) return;
+    n.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "auto" });
+    n.classList.remove("chapter-flash");
+    void n.offsetWidth;
+    n.classList.add("chapter-flash");
+  }
+  // Open a book's page, optionally scrolled to one chapter. The URL hash makes
+  // the page and each chapter linkable (#reading/<book>/<ch-N>).
+  function openBook(l, tile, slug) {
+    pushView({ crumb: shortTitle(l.title), render: () => bookDetail(l) }, tile);
+    history.replaceState(history.state, "", bookHash(l, slug));
+    if (slug) setTimeout(() => scrollToChapter(slug, false), 60);
+  }
+  // Runs once, on page load only. Listening for later hash changes would also
+  // fire when closing a card steps history back onto an entry whose URL still
+  // carries the deep link, and reopen it.
+  function openFromHash() {
+    const m = /^#reading\/([\w-]+)(?:\/([\w-]+))?$/.exec(location.hash);
+    if (!m || !modal.hidden) return;
+    const l = (C.learnings || []).find((x) => x.id === m[1]);
+    if (l) openBook(l, null, m[2]);
+  }
+  // A chapter's own link: update the address bar in place (no new history
+  // entry, so the back button still closes the page) and copy it.
+  modalBody.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a.chapter-link");
+    if (!a) return;
+    e.preventDefault();
+    history.replaceState(history.state, "", a.getAttribute("href"));
+    scrollToChapter(a.closest(".chapter").dataset.slug, true);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(location.href).then(() => {
+        a.textContent = "Link copied";
+        setTimeout(() => { a.textContent = "Link"; }, 1600);
+      }, () => {});
+    }
   });
+
+  function bookDetail(l) {
+    const box = el("div", "detail book-detail");
+    const chapters = chaptersOf(l);
+    // Credit (title, author, edition) sits at the top of the page, beside the cover.
+    box.innerHTML = `
+      <div class="book-head">
+        <div class="detail-hero book-hero"><img src="${esc(l.image)}" alt="Cover of ${esc(l.title)}"></div>
+        <div class="book-meta">
+          ${filled(l.topic) ? `<div class="detail-kicker">${esc(l.topic)}</div>` : ""}
+          <h2 class="detail-title">${esc(l.title)}</h2>
+          ${bookCredit(l) ? `<p class="book-credit">${bookCredit(l)}</p>` : ""}
+          ${filled(l.why) ? `<p class="detail-summary">${esc(l.why)}</p>` : ""}
+          ${filled(l.summary) ? `<p class="detail-summary">${esc(l.summary)}</p>` : ""}
+          ${coveredCount(l) ? `<p class="book-count-line">${coveredCount(l)} chapter${coveredCount(l) === 1 ? "" : "s"} covered</p>` : ""}
+        </div>
+      </div>`;
+    if (chapters.length) {
+      const list = el("div", "chapter-list");
+      list.innerHTML = chapters.map((c) => window.NotesRender.chapterHtml(l.id, c)).join("");
+      box.appendChild(list);
+    }
+    return box;
+  }
+  (C.learnings || []).forEach((l) => {
+    if (!window.NotesRender) return;
+    const n = coveredCount(l);
+    learningsGrid.appendChild(makeTile(`
+      <div class="tile-image book-cover"><img src="${esc(l.image)}" alt="Cover of ${esc(l.title)}" loading="lazy"></div>
+      <div class="tile-body">
+        ${filled(l.topic) ? `<div class="book-topic">${esc(l.topic)}</div>` : ""}
+        <h3>${esc(l.title)}</h3>
+        ${bookCredit(l) ? `<div class="book-by">${bookCredit(l)}</div>` : ""}
+        ${filled(l.why) ? `<p class="book-why">${esc(l.why)}</p>` : ""}
+        <div class="book-foot">
+          ${n ? `<span class="book-count">${n} chapter${n === 1 ? "" : "s"} covered</span>` : "<span></span>"}
+          <span class="tile-cta">${n ? "Open notes" : "Open"} →</span>
+        </div>
+      </div>`, (tile) => openBook(l, tile), "book-card"));
+  });
+  openFromHash();
 
   /* ---------------- Decorative background drawings ---------------- */
   // Sparse, low-opacity engineering-drawing views scattered across content

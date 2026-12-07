@@ -190,6 +190,22 @@ corresponds to one nav link. Reordering sections means cutting/pasting a
 whole `<section>...</section>` block to a new position, and reordering the
 matching `<li><a href="#...">` in the nav list to match.
 
+### Paddock Library (book notes)
+
+Each book is one entry in `learnings` (`content.js`): title, topic, author,
+edition, year, a one-line `why`, and the cover image (`assets/img/books/`).
+Blank `edition`, `year` or `why` are simply not shown, so fill them in when you
+have them. The "Full study notes available on request" line beside the section
+title is the email link from `meta.email`.
+
+Chapter takeaways live in `data/notes.js` under the same book `id`, as a
+`chapters` list of short entries in the reading-notes template (title,
+date_read, big_idea, surprised_me, in_practice, rules_of_thumb, open_question,
+and an optional `figure` with your own SVG/PNG sketch). The field list is at the
+top of `data/notes.js`. Blank fields are hidden. Each chapter gets its own link
+(`#reading/<book id>/ch-4`), and a book with no chapters shows none. Text is
+written in your own words; no book figures, passages or problems.
+
 ## Things that live in code (rarely touched)
 
 - **Visual design/colors/spacing** — `assets/css/style.css`. The color

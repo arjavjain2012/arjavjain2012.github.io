@@ -1821,6 +1821,42 @@ window.SITE_CONTENT = {
     { title: "Gold Medal, Inter IIT Tech Meet 9.0", org: "Automotive problem statement set by Bosch", date: "Fall 2021" }
   ],
 
-  // Short reflective takeaways. Each entry: { title, text }.
-  learnings: []
+  // Paddock Library: one card per book. The notes themselves (chapters, units,
+  // text, tables, diagrams) live in data/notes.js under the same `id`.
+  //   author / edition / year  credit line at the top of the book's page.
+  //                            Blank values are simply not shown: fill them in.
+  //   why                      one line on why you read it (card + page).
+  //                            Blank = hidden.
+  learnings: [
+    {
+      id: "hibbeler",
+      title: "Mechanics of Materials",
+      topic: "Solid mechanics",
+      author: "R. C. Hibbeler",
+      edition: "8th edition",
+      year: "",
+      why: "",
+      image: "assets/img/books/mechanics-of-materials-cover.webp"
+    },
+    {
+      id: "malen",
+      title: "Fundamentals of Automobile Body Structure Design",
+      topic: "Auto body structures",
+      author: "Donald E. Malen",
+      edition: "",
+      year: "",
+      why: "",
+      image: "assets/img/books/auto-body-structure-design-cover.png"
+    },
+    {
+      id: "gdt",
+      title: "GeoTol Pro",
+      topic: "GD&T per ASME Y14.5",
+      author: "Scott & Al Neumann",
+      edition: "2009 edition (ASME Y14.5-2009)",
+      year: "",
+      why: "",
+      image: "assets/img/books/geotol-pro-cover.png"
+    }
+  ]
 };
