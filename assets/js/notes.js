@@ -12,7 +12,7 @@
     const m = /^(\d{4})-(\d{2})$/.exec(String(d).trim());
     return m && MONTHS[+m[2] - 1] ? `${MONTHS[+m[2] - 1]} ${m[1]}` : String(d).trim();
   };
-  // "Ch. 4: Design for Body Bending" -> "ch-4"; anything else -> a slug of the title.
+  // Stable id for each entry: "Ch. 4: ..." -> "ch-4"; anything else -> a slug of the title.
   function chapterSlug(c) {
     if (has(c.slug)) return String(c.slug).trim();
     const t = String(c.title || "");
@@ -34,7 +34,6 @@
         <h3 class="chapter-title">${fmt(c.title || "")}</h3>
         <div class="chapter-meta">
           ${has(c.date_read) ? `<span class="chapter-date">Read ${esc(readDate(c.date_read))}</span>` : ""}
-          <a class="chapter-link" href="#reading/${esc(bookId)}/${esc(slug)}" aria-label="Link to this chapter's notes">Link</a>
         </div>
       </header>
       ${has(c.big_idea) ? field("Big idea", `<p>${fmt(c.big_idea)}</p>`) : ""}

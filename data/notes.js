@@ -24,7 +24,7 @@
  * with its label. All text is yours: nothing here is written by the site.
  *
  *   {
- *     title:          "Ch. N: <Chapter title>",      // "Ch. N" also makes the anchor, e.g. #reading/malen/ch-4
+ *     title:          "Ch. N: <Chapter title>",
  *     date_read:      "YYYY-MM",
  *     big_idea:       "1-2 sentences: the chapter in a nutshell",
  *     surprised_me:   "the non-obvious insight",

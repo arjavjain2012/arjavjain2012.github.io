@@ -27,13 +27,9 @@
 /* ---------- Chapter entries ---------- */
 .chapter-list { display: flex; flex-direction: column; gap: 22px; margin-top: 30px; }
 .chapter { scroll-margin-top: 78px; padding: 22px 24px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); }
-.chapter-flash { animation: chapter-flash 1.6s ease-out; }
-@keyframes chapter-flash { 0% { border-color: var(--accent); } 100% { border-color: var(--line); } }
 .chapter-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 14px; }
 .chapter-title { margin: 0; font-family: var(--display); font-weight: 500; font-size: 20px; line-height: 1.3; }
-.chapter-meta { display: flex; align-items: baseline; gap: 14px; font-family: var(--mono); font-size: 11.5px; color: var(--text-faint); }
-.chapter-link { color: var(--text-faint); text-decoration: none; border-bottom: 1px dotted var(--text-faint); }
-.chapter-link:hover, .chapter-link:focus-visible { color: var(--accent); border-bottom-color: var(--accent); outline: none; }
+.chapter-meta { font-family: var(--mono); font-size: 11.5px; color: var(--text-faint); }
 .chapter-field { margin-top: 14px; }
 .chapter-label { margin: 0 0 4px; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
 .chapter-field p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--text-dim); max-width: 68ch; }

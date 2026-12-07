@@ -1409,47 +1409,21 @@
   const chaptersOf = (l) => ((window.NOTES && window.NOTES[l.id]) || {}).chapters || [];
   const coveredCount = (l) => chaptersOf(l).length;
   const bookCredit = (l) => [l.author, l.edition, l.year].filter(filled).map(esc).join(" · ");
-  const bookHash = (l, slug) => "#reading/" + l.id + (slug ? "/" + slug : "");
 
-  function scrollToChapter(slug, smooth) {
-    const n = modalBody.querySelector('.chapter[data-slug="' + CSS.escape(slug) + '"]');
-    if (!n) return;
-    n.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "auto" });
-    n.classList.remove("chapter-flash");
-    void n.offsetWidth;
-    n.classList.add("chapter-flash");
-  }
-  // Open a book's page, optionally scrolled to one chapter. The URL hash makes
-  // the page and each chapter linkable (#reading/<book>/<ch-N>).
-  function openBook(l, tile, slug) {
+  // Open a book's page. The URL hash makes the page linkable (#reading/<book>).
+  function openBook(l, tile) {
     pushView({ crumb: shortTitle(l.title), render: () => bookDetail(l) }, tile);
-    history.replaceState(history.state, "", bookHash(l, slug));
-    if (slug) setTimeout(() => scrollToChapter(slug, false), 60);
+    history.replaceState(history.state, "", "#reading/" + l.id);
   }
   // Runs once, on page load only. Listening for later hash changes would also
   // fire when closing a card steps history back onto an entry whose URL still
   // carries the deep link, and reopen it.
   function openFromHash() {
-    const m = /^#reading\/([\w-]+)(?:\/([\w-]+))?$/.exec(location.hash);
+    const m = /^#reading\/([\w-]+)$/.exec(location.hash);
     if (!m || !modal.hidden) return;
     const l = (C.learnings || []).find((x) => x.id === m[1]);
-    if (l) openBook(l, null, m[2]);
+    if (l) openBook(l, null);
   }
-  // A chapter's own link: update the address bar in place (no new history
-  // entry, so the back button still closes the page) and copy it.
-  modalBody.addEventListener("click", (e) => {
-    const a = e.target.closest && e.target.closest("a.chapter-link");
-    if (!a) return;
-    e.preventDefault();
-    history.replaceState(history.state, "", a.getAttribute("href"));
-    scrollToChapter(a.closest(".chapter").dataset.slug, true);
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(location.href).then(() => {
-        a.textContent = "Link copied";
-        setTimeout(() => { a.textContent = "Link"; }, 1600);
-      }, () => {});
-    }
-  });
 
   function bookDetail(l) {
     const box = el("div", "detail book-detail");
