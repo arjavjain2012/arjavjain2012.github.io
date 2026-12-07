@@ -7,8 +7,18 @@
 .section-note a:hover, .section-note a:focus-visible { color: var(--text-dim); border-bottom-color: var(--text-faint); outline: none; }
 
 /* ---------- Book cards (index) ---------- */
-.tile-image.book-cover { aspect-ratio: 1 / 1.08; background: var(--bg-raised); }
-.tile-image.book-cover img { object-fit: contain; }
+/* All covers sit in one row, in boxes of one shape (7:10). On narrow screens the
+   row scrolls sideways instead of wrapping. */
+.learnings-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.learnings-grid .tile-body { padding: 12px 13px 14px; gap: 6px; }
+.learnings-grid .tile h3 { font-size: 14.5px; }
+.learnings-grid .book-by { font-size: 12.5px; }
+@media (max-width: 1000px) {
+  .learnings-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 168px; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x proximity; }
+  .learnings-grid .tile { scroll-snap-align: start; }
+}
+.tile-image.book-cover { aspect-ratio: 7 / 10; background: var(--bg-raised); }
+.tile-image.book-cover img { object-fit: cover; }
 .book-card:hover .tile-image img, .book-card:focus-visible .tile-image img { transform: none; }
 .book-topic { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); }
 .book-by { font-size: 13px; line-height: 1.45; color: var(--text-dim); }
@@ -20,7 +30,7 @@
 .book-head { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; align-items: start; margin-bottom: 8px; }
 .book-hero { margin: 0; }
 /* Same box shape as the card cover, so the open/close morph only scales the image and never re-fits it. */
-.book-hero img { aspect-ratio: 1 / 1.08; width: 100%; object-fit: contain; background: var(--bg-raised); }
+.book-hero img { aspect-ratio: 7 / 10; width: 100%; object-fit: cover; background: var(--bg-raised); }
 .book-meta .detail-kicker { margin-top: 0; }
 .book-credit { margin: 0 0 14px; font-size: 15px; color: var(--text-dim); }
 

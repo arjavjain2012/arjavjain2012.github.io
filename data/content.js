@@ -1857,6 +1857,26 @@ window.SITE_CONTENT = {
       year: "",
       why: "",
       image: "assets/img/books/geotol-pro-cover.png"
+    },
+    {
+      id: "newey",
+      title: "How to Build a Car",
+      topic: "",
+      author: "Adrian Newey",
+      edition: "",
+      year: "",
+      why: "",
+      image: "assets/img/books/how-to-build-a-car-cover.jpg"
+    },
+    {
+      id: "brawn",
+      title: "Total Competition",
+      topic: "",
+      author: "Ross Brawn and Adam Parr",
+      edition: "",
+      year: "",
+      why: "",
+      image: "assets/img/books/total-competition-cover.jpg"
     }
   ]
 };
