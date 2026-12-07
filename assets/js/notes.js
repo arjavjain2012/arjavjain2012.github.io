@@ -41,13 +41,15 @@
         ${has(c.date_read) ? `<span class="chapter-meta">Read ${esc(readDate(c.date_read))}</span>` : ""}
         <span class="chapter-chev" aria-hidden="true"></span>
       </summary>
-      <div class="chapter-body">
-      ${figs.length ? `<div class="chapter-figs chapter-figs-${Math.min(figs.length, 2)}">${figs.map(figHtml).join("")}</div>` : ""}
+      <div class="chapter-body${figs.length ? " has-figs" : ""}">
+      <div class="chapter-text">
       ${has(c.big_idea) ? field("Big idea", `<p>${fmt(c.big_idea)}</p>`) : ""}
       ${has(c.surprised_me) ? field("What surprised me", `<p>${fmt(c.surprised_me)}</p>`) : ""}
       ${has(c.in_practice) ? field("In practice", `<p>${fmt(c.in_practice)}</p>`) : ""}
       ${rules.length ? field(rules.length > 1 ? "Rules of thumb" : "Rule of thumb", `<ul>${rules.map(ruleHtml).join("")}</ul>`) : ""}
       ${has(c.open_question) ? field("Open question", `<p>${fmt(c.open_question)}</p>`) : ""}
+      </div>
+      ${figs.length ? `<div class="chapter-figs">${figs.map(figHtml).join("")}</div>` : ""}
       </div>
     </details>`;
   }

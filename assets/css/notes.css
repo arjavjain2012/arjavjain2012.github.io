@@ -45,12 +45,17 @@
 .chapter-field p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--text-dim); max-width: 68ch; }
 .chapter-field ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.6; color: var(--text-dim); max-width: 68ch; }
 .chapter-holds { display: block; font-size: 13px; color: var(--text-faint); }
-.chapter-figs { display: grid; gap: 14px; margin: 14px 0 6px; }
-.chapter-figs-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.chapter-fig { margin: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; overflow: hidden; }
+.chapter-fig { position: relative; cursor: zoom-in; margin: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; overflow: hidden; }
 .chapter-fig img { display: block; width: 100%; height: auto; flex: 1; object-fit: contain; }
-.chapter-fig figcaption { padding: 8px 12px 10px; border-top: 1px solid #e3e8ee; font-size: 12.5px; line-height: 1.45; color: #3f4b5c; }
+.chapter-fig figcaption { padding: 6px 10px 8px; border-top: 1px solid #e3e8ee; font-size: 12px; line-height: 1.4; color: #3f4b5c; }
 .chapter-fig-credit { display: block; margin-top: 2px; font-size: 11px; color: #7a8696; }
+.chapter-fig .cad-zoom-badge { top: 6px; bottom: auto; right: 6px; width: 22px; height: 22px; }
+.chapter-fig:hover { border-color: var(--accent); }
+.chapter-fig:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Text on the left; the figures stack in the blank space to its right. */
+.chapter-body.has-figs { display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: 6px 28px; align-items: start; }
+.chapter-figs { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
 
 @media (max-width: 620px) {
   .book-head { grid-template-columns: minmax(0, 1fr); gap: 18px; }
@@ -59,5 +64,6 @@
   .chapter-body { padding: 2px 16px 18px; }
   .chapter-title { font-size: 16.5px; }
   .chapter-field p, .chapter-field ul { font-size: 15px; }
-  .chapter-figs-2 { grid-template-columns: minmax(0, 1fr); }
+  .chapter-body.has-figs { grid-template-columns: minmax(0, 1fr); }
+  .chapter-figs { max-width: 250px; }
 }
