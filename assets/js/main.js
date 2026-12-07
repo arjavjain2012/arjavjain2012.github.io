@@ -1464,7 +1464,6 @@
           ${bookCredit(l) ? `<p class="book-credit">${bookCredit(l)}</p>` : ""}
           ${filled(l.why) ? `<p class="detail-summary">${esc(l.why)}</p>` : ""}
           ${filled(l.summary) ? `<p class="detail-summary">${esc(l.summary)}</p>` : ""}
-          ${coveredCount(l) ? `<p class="book-count-line">${coveredCount(l)} chapter${coveredCount(l) === 1 ? "" : "s"} covered</p>` : ""}
         </div>
       </div>`;
     if (chapters.length) {
@@ -1485,7 +1484,6 @@
         ${bookCredit(l) ? `<div class="book-by">${bookCredit(l)}</div>` : ""}
         ${filled(l.why) ? `<p class="book-why">${esc(l.why)}</p>` : ""}
         <div class="book-foot">
-          ${n ? `<span class="book-count">${n} chapter${n === 1 ? "" : "s"} covered</span>` : "<span></span>"}
           <span class="tile-cta">${n ? "Open notes" : "Open"} →</span>
         </div>
       </div>`, (tile) => openBook(l, tile), "book-card"));
