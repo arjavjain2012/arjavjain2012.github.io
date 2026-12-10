@@ -1087,19 +1087,19 @@ window.SITE_CONTENT = {
     },
     {
       id: "bow-latex-jumper",
-      title: "Bow-and-Latex Jumper: Maximizing Jump Height per Gram",
-      org: "ME 430 Course Project (Group C), UofI",
+      title: "Twin-Strip + Latex Hybrid Jumper",
+      org: "Failure of Engineering Materials Course Project, UofI",
       context: "Student Project",
       period: "Sep 2026 – Dec 2026",
       image: "assets/img/projects/jumper/thumb.jpg",
       tags: ["Structures & Composites", "Electronics & Controls"],
-      summary: "Designed a ~1 g jumping mechanism that stores energy in latex bands stretched across two bowing FR4 strips, from concept screening and material testing to ANSYS arming and release simulations. Validation builds and jump tests are in progress.",
+      summary: "Designed and analyzed a sub-1.5 g elastic high-jumping robot that stores energy in latex bands stretched across two bowing FR4 strips, from concept screening and material testing to nonlinear ANSYS arming and release simulations. Validation builds and jump tests are in progress.",
       bullets: [
-        "Screened four stored-energy concepts on the same motor-limited force budget and chose the bow-and-latex design, modelled at 0.87 g and 9.3 m/g of jump height per mass against 1.77 g and 2.6 m/g for the coil spring. An energy-to-height model located the design knee, where spring mass is twice the fixed mass, giving 67% of the height ceiling at 89% of the best height per mass.",
-        "Overturned a datasheet-based material ranking with tests: cantilever and mandrel-bend tests measured FR4 at E ≈ 23 GPa and 3.8–4.9% failure strain, about twice the assumed 2.1%, which put it level with or above unidirectional carbon (fails at 1–1.5% strain) on an Ashby spring chart.",
-        "Characterized the latex bands on a hanging-weight rig and fitted a neo-Hookean model (G = 0.22 MPa, R² 0.94) with 85% energy return and 4–6% force loss over 5 minutes, choosing it over a 3-term Yeoh fit (R² 0.98) because the extra terms were near zero.",
-        "Found a failure the sizing model missed through hand tests: double-wrapped bands buckled the strips into an S shape at 12–16× the Euler load, while single wraps at ≈3.4× held the lens shape. Redesigned with 2-ply bonded strips (8× stiffer) and 5 single-wrapped bands at mid-span, sized to stay within the 11.4 N gearbox-limited tendon force.",
-        "Simulated arming and release in ANSYS using beam strips and tension-only band springs built from the measured data: 348 mJ stored at a 0.85 fill factor and 10.0 N peak force, within 1% of the 345 mJ hand calculation, then a transient release predicting 16.9 m/s take-off in 2.43 ms. Release, not arming, sized the strips (589 vs 394 MPa, safety factor 1.49), and about half the kinetic energy went into sideways strip motion."
+        "Designed and analyzed a sub-1.5 g elastic high-jumping robot (FR4 bow + latex, 10,000 mm³ volume cap). Stores 348 mJ of energy at a 0.85 fill factor, validated with nonlinear ANSYS FEA.",
+        "Simulated release-to-take-off dynamics in ANSYS Transient Structural: 2.43 ms release, 16.9 m/s take-off, 46% of stored energy reaching the jump. About 49% of the kinetic energy went into strip vibration, which guided the band placement.",
+        "Showed that release, not arming, sizes the structure: the release overshoot raised peak stress 49% above the static case (588.6 vs 394 MPa). Strip thickness and stroke were set against the measured FR4 strength (874 MPa).",
+        "Turned hand-test failures into design changes: an S-shaped buckling failure led to a bonded 2-ply laminate, 8× stiffer than a single ply and 4× stiffer than unbonded plies.",
+        "Matched the energy store to the actuator: 5 bands put the 10.0 N peak arming force within the 11.4 N limit of a gear-free Pololu 700:1 motor."
       ],
       metrics: [
         { label: "Simulated take-off speed", value: "16.9 m/s (ANSYS)" },
