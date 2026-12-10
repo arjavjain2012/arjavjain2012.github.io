@@ -1034,6 +1034,58 @@ window.SITE_CONTENT = {
   // Sorted most-recent-first by start date.
   projects: [
     {
+      id: "ai-rack-trim-chiller",
+      title: "Hybrid Dry-Cooler and Trim-Chiller Heat Rejection for a 1 MW AI Rack",
+      org: "ME 402 Semester Project (Graduate Section), UofI",
+      context: "Student Project",
+      period: "Sep 2026 – Dec 2026",
+      image: "assets/img/projects/chiller/schematic.png",
+      imageFit: "contain",
+      tags: ["Thermal & Energy Systems"],
+      summary: "Designed and modelled the heat-rejection plant that keeps a 1 MW liquid-cooled AI rack at its coolant supply temperature when hot intake air, from hot climates or equipment-yard heat islands, pushes dry coolers past their limit. Ten dry coolers in series ahead of a two-circuit R1234ze(E) trim chiller, with every component selected in the manufacturer's own software.",
+      bullets: [
+        "Designed a hybrid heat-rejection plant for a 1 MW liquid-cooled AI rack: 10 dry coolers in series with a 2-circuit R1234ze(E) trim chiller, holding 48.8 °C coolant supply up to 48.7 °C outdoor intake.",
+        "Halved the chiller (4 → 2 circuits) by keeping the dry coolers in series. Cooling power is 107 kW (about 9 % of the 1.15 MW heat load) at the 47 °C design intake, with chiller COP 4.9–6.4.",
+        "Built a component-level two-phase Simscape model from vendor data (BITZER screw compressors, SWEP brazed-plate evaporators, Vertiv coils). The compressor matched BITZER power within 0.22 % at 7 operating points.",
+        "Developed a reduced-order MATLAB model that matched the detailed model on 86 of 100 checks at 10 held-out points (supply temperature within 0.16 K, cooling power within 0.5 %). It drove a 442-point sensitivity study.",
+        "Found that the evaporator's refrigerant distributor, not heat transfer, limits full-load capacity, and showed that a revised distributor fraction raises the held intake from 48.7 to 49.7 °C."
+      ],
+      metrics: [
+        { label: "Held intake air temperature", value: "48.7 °C (49.7 °C with revised distributor)" },
+        { label: "Cooling power at 47 °C intake", value: "107 kW (9.3% of 1,148 kW)" },
+        { label: "Reduced vs detailed model", value: "86 of 100 checks passed" }
+      ],
+      gallery: [
+        { image: "assets/img/projects/chiller/dry-cooler-model.png", caption: "Simscape model of one Liebert DNC 310A dry cooler: six coil segments between controlled moist-air reservoirs at the intake temperature", imageFit: "contain" },
+        { image: "assets/img/projects/chiller/chiller-circuit-model.png", caption: "Simscape model of one chiller circuit: BITZER compressor map and command logic, condenser, liquid-line heat exchanger, expansion valve and SWEP evaporator", imageFit: "contain" },
+        { image: "assets/img/projects/chiller/plant-model.png", caption: "Full plant model (lower part): rack slots, CDU and secondary loop on the left, dry-cooler bank and two chiller circuits on the primary loop", imageFit: "contain" },
+        { image: "assets/img/projects/chiller/rom-circuit.png", caption: "Reduced against detailed circuit model: capacity, compressor power and condensing temperature (filled: calibration, open: held-out points)", imageFit: "contain" },
+        { image: "assets/img/projects/chiller/rom-plant.png", caption: "Reduced against detailed plant model: 86 of 100 comparisons at ten held-out operating points fall within the acceptance limits (shaded)", imageFit: "contain" },
+        { image: "assets/img/projects/chiller/distributor.png", caption: "Evaporator distributor pressure drop against plate count: 250 plates bring it near the one-third-of-expansion-drop guideline", imageFit: "contain" },
+        { image: "assets/img/projects/chiller/plant-sweep.png", caption: "Plant against intake air temperature: heat split between dry coolers and chiller, electric power, and supply rise once the distributor limits the chiller (shaded: throttling)", imageFit: "contain" },
+        { image: "assets/img/projects/chiller/staging.png", caption: "Chiller staging: heat removed by one and two circuits at each load step, and COP of the two-circuit configurations", imageFit: "contain" },
+        { image: "assets/img/projects/chiller/cycle-diagrams.png", caption: "R1234ze(E) cycle of one circuit at the 40, 47 and 52 °C design cases: pressure–enthalpy and temperature–entropy diagrams", imageFit: "contain" },
+        { image: "assets/img/projects/chiller/rack-supply.png", caption: "Cooling power and supply rise against intake temperature for rack supply setpoints of 49.8 to 53.8 °C and for 50, 75 and 100% compute load", imageFit: "contain" },
+        { image: "assets/img/projects/chiller/sensitivities.png", caption: "Sensitivity to dry-cooler effectiveness, condenser coil count and the distributor guideline", imageFit: "contain" },
+        { image: "assets/img/projects/chiller/exergy.png", caption: "Exergy destroyed per component against intake temperature, and cycle second-law efficiency", imageFit: "contain" }
+      ],
+      links: [
+        { label: "Final report (PDF)", url: "assets/docs/me402-hybrid-heat-rejection-final-report.pdf" },
+        { label: "Presentation (PDF)", url: "assets/docs/me402-hybrid-heat-rejection-presentation.pdf" },
+        { label: "Recorded presentation (video)", url: "https://youtu.be/UQAXk7Zt2yg" }
+      ],
+      tools: [
+        { name: "MATLAB" },
+        { name: "Simulink" },
+        { name: "Simscape" },
+        { name: "BITZER Software" },
+        { name: "SWEP SSP" },
+        { name: "Vertiv dry-cooler program" },
+        { name: "CoolProp" },
+        { name: "Python" }
+      ]
+    },
+    {
       id: "bow-latex-jumper",
       title: "Bow-and-Latex Jumper: Maximizing Jump Height per Gram",
       org: "ME 430 Course Project (Group C), UofI",
