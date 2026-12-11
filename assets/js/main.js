@@ -1382,10 +1382,19 @@
       <div class="edu-degree">${esc(ed.degree)}</div>
       <div class="edu-meta"><span>${esc(ed.score)}</span><span>${esc(ed.period)}</span></div>
       ${ed.thesis ? `<div class="edu-thesis"><span class="edu-thesis-label">Thesis</span>${esc(ed.thesis)}</div>` : ""}
-      ${ed.teaching ? `<div class="edu-teaching">${esc(ed.teaching)}</div>` : ""}
+      ${[].concat(ed.teaching || []).map((t) => `<div class="edu-teaching">${esc(t)}</div>`).join("")}
       ${ed.coursework && ed.coursework.length ? `
         <div class="edu-coursework-label">Coursework</div>
-        <div class="edu-coursework">${ed.coursework.map((c) => `<span class="skill-item">${esc(c)}</span>`).join("")}</div>
+        ${ed.coursework.every((c) => typeof c === "object") ? `
+        <div class="edu-terms">${ed.coursework.map((t) => `
+          <div class="edu-term">
+            <div class="edu-term-name">${esc(t.term)}</div>
+            <ul>${t.courses.map((c) => {
+              const m = /^([A-Z]{2,4} \d{3})\s+(.+)$/.exec(c);
+              return `<li>${m ? `<span class="edu-code">${esc(m[1])}</span>${esc(m[2])}` : esc(c)}</li>`;
+            }).join("")}</ul>
+          </div>`).join("")}</div>` : `
+        <div class="edu-coursework">${ed.coursework.map((c) => `<span class="skill-item">${esc(c)}</span>`).join("")}</div>`}
       ` : ""}
     `;
     eduList.appendChild(card);

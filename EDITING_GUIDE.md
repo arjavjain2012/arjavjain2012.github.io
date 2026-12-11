@@ -140,10 +140,14 @@ dashed-gold "add publication details" placeholder until then.
 
 Each entry in `education: [ ... ]` has an optional `thesis` string (shown
 in a highlighted callout — leave it out entirely for a degree with no
-thesis), an optional `teaching` string (a one-line TA credit, e.g. "Graduate
-Teaching Assistant — Heat Transfer (166 students)" — leave it out if none),
-and a `coursework` array of short course-name strings, which render as a
-chip row. Add or remove strings from any of these freely.
+thesis), an optional `teaching` (a one-line TA credit, e.g. "Graduate
+Teaching Assistant — Heat Transfer (166 students)", or an array of them for
+several courses — leave it out if none), and a `coursework` array. Coursework
+is either short course-name strings (a chip row) or, for a degree in progress,
+one object per semester — `{ term: "Fall '26", courses: ["ME 402 Design of
+Thermal Systems", ...] }` — which renders as a grid of semester cards, with
+the course code split from the title automatically. Add or remove entries from
+any of these freely.
 
 ### Change your headline / bio
 

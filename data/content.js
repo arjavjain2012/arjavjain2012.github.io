@@ -1814,16 +1814,15 @@ window.SITE_CONTENT = {
       score: "GPA 4.0 / 4.0",
       period: "Expected May 2027",
       thesis: "Holistic Rack-to-Processor Power and Thermal Co-Design for Ultra-High-Density Data Centers Using Dynamic System-Level Modeling — Energy Transport Research Lab.",
-      teaching: "Graduate Teaching Assistant — Heat Transfer (166 students)",
+      teaching: [
+        "Graduate Teaching Assistant — ME 320 Heat Transfer (166 students), Fall 2026",
+        "Graduate Teaching Assistant — ME 270 Design for Manufacturability, Spring 2027"
+      ],
       coursework: [
-        "Design of Thermal Systems",
-        "Fracture of Engineering Materials",
-        "Engineering Spectroscopy",
-        "Laser Diagnostics",
-        "Design of Heat Exchangers",
-        "Vehicle Dynamics",
-        "Model-Based Automotive Systems Engineering",
-        "Algorithms for Battery Management Systems"
+        { term: "Spring '27", courses: ["ME 598 Applied AI for Engg. and Design", "TAM 456 Experimental Stress Analysis"] },
+        { term: "Fall '26", courses: ["ME 402 Design of Thermal Systems", "ME 430 Failure of Engineering Materials"] },
+        { term: "Spring '26", courses: ["ME 501 Combustion Fundamentals", "ME 598 Applied Heat Transfer"] },
+        { term: "Fall '25", courses: ["ME 498 Engineering Spectroscopy", "ME 598 Hypersonic Propulsion and Diagnostics"] }
       ]
     },
     {

@@ -605,6 +605,7 @@ body.search-active #projects {
   font-size: 13px;
   color: var(--text-dim);
 }
+.edu-teaching + .edu-teaching { margin-top: -8px; }
 .edu-teaching {
   font-size: 13px;
   color: var(--teal);
@@ -628,6 +629,14 @@ body.search-active #projects {
   margin: 4px 0 8px;
 }
 .edu-coursework { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Coursework by semester: one small card per term, two across. */
+.edu-terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.edu-term { border: 1px solid var(--line); background: var(--bg); padding: 12px 14px; }
+.edu-term-name { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
+.edu-term ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.edu-term li { font-size: 13px; line-height: 1.4; color: var(--text-dim); }
+.edu-code { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--text-faint); letter-spacing: 0.04em; }
+@media (max-width: 560px) { .edu-terms { grid-template-columns: minmax(0, 1fr); } }
 
 .award-list { list-style: none; margin: 0; padding: 0; }
 .award-item { padding: 16px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; }
