@@ -1178,3 +1178,9 @@ body.modal-open { overflow: hidden; }
   .gn-d-mobile .gn-label { left: 200px; right: 0; min-height: 44px; display: flex; align-items: center; white-space: normal; }
   .gn-d-mobile .gn-name { font-size: 14px; }
 }
+/* light theme: the floating window follows the page instead of staying navy */
+:root[data-theme="light"] .gn-pop {
+  --bg: #ffffff; --teal: #1c6690; --accent: #d5473a;
+  --text: #101820; --text-faint: #6b7789;
+  box-shadow: 0 20px 48px rgba(16, 24, 32, 0.18);
+}
