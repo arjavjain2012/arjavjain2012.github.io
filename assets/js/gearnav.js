@@ -112,7 +112,8 @@
     '<nav class="gn-nav" aria-label="Sections">' +
       drawing("menu", LAY.menu, { L: 30, R: 13, fs: 12 }) +
       drawing("mobile", LAY.mobile, { vertical: true, R: 10, fs: 10, balloonX: 188 }) +
-    "</nav>";
+    "</nav>" +
+    '<a class="gn-top" href="#top">\u2191 BACK TO TOP</a>';
 
   /* ---------------- Hover: gear, balloon, leader and label light together ---------------- */
   function setHover(el, on) {
@@ -153,6 +154,8 @@
       if (g) { closePop(); goTo(g.href); }
       return;
     }
+    var up = e.target.closest && e.target.closest("a.gn-top");
+    if (up) { e.preventDefault(); closePop(); window.scrollTo({ top: 0, behavior: reduceMQ.matches ? "auto" : "smooth" }); return; }
     var a = e.target.closest && e.target.closest("a.gn-label");
     if (a) { e.preventDefault(); closePop(); goTo(a.getAttribute("href")); return; }
     // tap / click outside the floating window dismisses it

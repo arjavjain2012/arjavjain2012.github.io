@@ -1178,3 +1178,10 @@ body.modal-open { overflow: hidden; }
   --text: #101820; --text-faint: #6b7789;
   box-shadow: 0 20px 48px rgba(16, 24, 32, 0.18);
 }
+.gn-top {
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-dim); text-decoration: none; transition: color 0.15s;
+}
+.gn-top:hover, .gn-top:focus-visible { color: var(--accent); }
+.gn-top:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
