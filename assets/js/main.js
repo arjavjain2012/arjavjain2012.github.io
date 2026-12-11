@@ -1391,7 +1391,7 @@
             <div class="edu-term-name">${esc(t.term)}</div>
             <ul>${t.courses.map((c) => {
               const m = /^([A-Z]{2,4} \d{3})\s+(.+)$/.exec(c);
-              return `<li>${m ? `<span class="edu-code">${esc(m[1])}</span>${esc(m[2])}` : esc(c)}</li>`;
+              return `<li>${m ? `<span class="edu-code">${esc(m[1])}</span><span>${esc(m[2])}</span>` : esc(c)}</li>`;
             }).join("")}</ul>
           </div>`).join("")}</div>` : `
         <div class="edu-coursework">${ed.coursework.map((c) => `<span class="skill-item">${esc(c)}</span>`).join("")}</div>`}
