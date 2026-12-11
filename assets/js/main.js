@@ -76,12 +76,8 @@
     }
   }, true);
 
-  $("#navToggle").addEventListener("click", () => {
-    $("#navLinks").classList.toggle("open");
-  });
-  document.querySelectorAll(".nav-links a").forEach((a) =>
-    a.addEventListener("click", () => $("#navLinks").classList.remove("open"))
-  );
+  // The hamburger (#navToggle) opens the gear-train section menu; that lives in
+  // assets/js/gearnav.js. The old dropdown list (#navLinks) is no longer shown.
 
   /* ---------------- Theme toggle ---------------- */
   const SUN_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>`;

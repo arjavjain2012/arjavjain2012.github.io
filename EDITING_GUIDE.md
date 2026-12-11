@@ -217,3 +217,7 @@ written in your own words. Chapter figures were taken from your own study notes 
   want to try a different accent color.
 - **Filtering logic, card rendering** — `assets/js/main.js`. You shouldn't
   need to touch this for content changes.
+
+## Section gear-train navigator
+
+The gear drawing under the hero stats and in the ≡ menu is built by `assets/js/gearnav.js` from `data/gear-layouts.js`. Gear size reflects how many items each section holds. If those counts change a lot, edit `SECS` in `tools/gear_nav_generate.py`, run `python tools/gear_nav_generate.py`, and paste the new `layouts.json` into `data/gear-layouts.js` (keep the `window.GEAR_LAYOUTS = ...;` wrapper). Section order, links and labels live in the same JSON. Counts used now: Experience 3, FSAE 3, Thesis 2, Projects 13, Leadership 2, Education & Awards 14, Toolkit 12, Library 3.
