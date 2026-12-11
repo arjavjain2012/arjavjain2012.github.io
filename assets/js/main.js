@@ -538,7 +538,7 @@
   const videosHtml = (items, heading) => `
       <h4 class="detail-sub">${esc(heading || "Videos")}</h4>
       <div class="video-grid">${items.map((v) => `
-        <figure class="video-item"><video controls preload="metadata" playsinline src="${esc(v.video)}#t=0.1"></video>${v.caption ? `<figcaption>${esc(v.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`;
+        <figure class="video-item${v.portrait ? " video-item-portrait" : ""}"><video controls preload="metadata" playsinline src="${esc(v.video)}#t=0.1"></video>${v.caption ? `<figcaption>${esc(v.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`;
   // Click-to-enlarge photo grid used by sub-project and featured-project pages.
   const galleryHtml = (items, altFallback) => `
       <h4 class="detail-sub">Gallery</h4>

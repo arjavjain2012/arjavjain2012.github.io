@@ -1107,31 +1107,27 @@ window.SITE_CONTENT = {
         { label: "Measured FR4 failure strain", value: "3.8–4.9% (2× datasheet)" }
       ],
       gallery: [
-        { image: "assets/img/projects/jumper/concept.png", caption: "Design concept: strips straight at rest and bowed when armed, with latex bands across the gap and a tendon winch on the base", imageFit: "contain" },
-        { image: "assets/img/projects/jumper/bow-armed.jpg", caption: "Armed bow: the strips open into a lens with the latex bands stacked at mid-span", imageFit: "contain" },
-        { image: "assets/img/projects/jumper/bow-rest.jpg", caption: "Strips held nearly straight with a latex band wrapped around both", imageFit: "contain" },
-        { image: "assets/img/projects/jumper/energy-knee.png", caption: "Energy-to-height model: jump height and height per mass against stored energy, with the design knee marked", imageFit: "contain" },
-        { image: "assets/img/projects/jumper/ashby-spring-chart.png", caption: "Ashby spring chart: measured FR4 sits at the top of the glass-fiber band", imageFit: "contain" },
-        { image: "assets/img/projects/jumper/rubber-band-rig.jpg", caption: "Hanging-weight rig for the latex force–stretch tests", imageFit: "contain" },
-        { image: "assets/img/projects/jumper/rubber-band-curve.png", caption: "Latex force–stretch: loading, unloading and a 5-minute hold", imageFit: "contain" },
-        { image: "assets/img/projects/jumper/neo-hookean-fit.png", caption: "Neo-Hookean fit to the band data, G = 0.22 MPa", imageFit: "contain" },
+        { image: "assets/img/projects/jumper/jumper-on-holder.jpg", caption: "The jumper armed on its holder: the FR4 strips bowed into a lens with latex bands across the gap and the tendon running down to the winch" },
+        { image: "assets/img/projects/jumper/band-wrap-samples.jpg", caption: "Hand-test samples with different latex band wraps, used to find the buckling failure" },
+        { image: "assets/img/projects/jumper/latex-rig.jpg", caption: "Hanging-weight rig for the latex force–stretch tests" },
         { image: "assets/img/projects/jumper/fr4-weave.jpg", caption: "FR4 sheet with an unbalanced weave, so strips are cut along the dominant yarns" },
-        { image: "assets/img/projects/jumper/fr4-cantilever-unloaded.jpg", caption: "FR4 cantilever stiffness test, unloaded", imageFit: "contain" },
-        { image: "assets/img/projects/jumper/fr4-cantilever-loaded.jpg", caption: "Same strip loaded with a T-nut, giving E ≈ 23 GPa", imageFit: "contain" },
-        { image: "assets/img/projects/jumper/ansys-force-stroke.png", caption: "ANSYS arming: tip force against stroke, peaking at 10.0 N under the 11.4 N motor limit", imageFit: "contain" },
-        { image: "assets/img/projects/jumper/ansys-stress-arming.png", caption: "ANSYS arming: combined stress at full stroke, 394 MPa maximum" },
-        { image: "assets/img/projects/jumper/ansys-deformation.png", caption: "ANSYS: the armed 2-ply bow with 5 bands at 40.8 mm stroke" },
-        { image: "assets/img/projects/jumper/ansys-release-force.png", caption: "ANSYS release: foot reaction force over time, used to find take-off" }
+        { image: "assets/img/projects/jumper/fr4-cantilever-unloaded.jpg", caption: "FR4 cantilever stiffness test, unloaded" },
+        { image: "assets/img/projects/jumper/fr4-cantilever-loaded.jpg", caption: "Same strip loaded with a T-nut, giving E ≈ 23 GPa" },
+        { image: "assets/img/projects/jumper/ansys-setup.png", caption: "ANSYS Mechanical: beam strips with end-release and longitudinal-spring connections (model setup)" },
+        { image: "assets/img/projects/jumper/ansys-static-displacement.png", caption: "ANSYS static structural: displacement applied at one end of the strip, the other end fixed" },
+        { image: "assets/img/projects/jumper/ansys-force-reaction.png", caption: "ANSYS static structural: force reaction results with the result table" }
       ],
       links: [
         { label: "Project documentation", url: "assets/docs/bow-latex-jumper-documentation.pptx" }
       ],
-      videosHeading: "ANSYS animations",
+      videosHeading: "Videos",
       videos: [
-        { video: "assets/img/projects/jumper/videos/arming-deformation.mp4", caption: "Arming (Sim 1): total deformation as the bow is pulled down to 40.8 mm" },
-        { video: "assets/img/projects/jumper/videos/arming-stress.mp4", caption: "Arming (Sim 1): combined stress over the same stroke, 394 MPa at full stroke" },
-        { video: "assets/img/projects/jumper/videos/release-deformation.mp4", caption: "Release (Sim 2): total deformation over the 8 ms release, slowed down" },
-        { video: "assets/img/projects/jumper/videos/release-stress.mp4", caption: "Release (Sim 2): combined stress, 589 MPa peak up to take-off (the colour scale also covers motion after take-off)" }
+        { video: "assets/img/projects/jumper/videos/jump-test-wide.mp4", portrait: true, caption: "Jump test, wide view: the jumper on its holder with the motor and electronics on the floor" },
+        { video: "assets/img/projects/jumper/videos/jump-test-close.mp4", portrait: true, caption: "Jump test, close-up of the jumper on its holder" },
+        { video: "assets/img/projects/jumper/videos/arming-deformation.mp4", caption: "ANSYS arming (Sim 1): total deformation as the bow is pulled down to 40.8 mm" },
+        { video: "assets/img/projects/jumper/videos/arming-stress.mp4", caption: "ANSYS arming (Sim 1): combined stress over the same stroke, 394 MPa at full stroke" },
+        { video: "assets/img/projects/jumper/videos/release-deformation.mp4", caption: "ANSYS release (Sim 2): total deformation over the 8 ms release, slowed down" },
+        { video: "assets/img/projects/jumper/videos/release-stress.mp4", caption: "ANSYS release (Sim 2): combined stress, 589 MPa peak up to take-off (the colour scale also covers motion after take-off)" }
       ],
       tools: [
         { name: "ANSYS Mechanical (APDL)" },
