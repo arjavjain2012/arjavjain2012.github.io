@@ -1093,7 +1093,7 @@ window.SITE_CONTENT = {
       period: "Sep 2026 – Dec 2026",
       image: "assets/img/projects/jumper/thumb.jpg",
       tags: ["Structures & Composites", "Electronics & Controls"],
-      summary: "Designed and analyzed a sub-1.5 g elastic high-jumping robot that stores energy in latex bands stretched across two bowing FR4 strips, from concept screening and material testing to nonlinear ANSYS arming and release simulations. Validation builds and jump tests are in progress.",
+      summary: "Designed, built and tested a sub-1.5 g elastic high-jumping robot that stores energy in latex bands stretched across two bowing FR4 strips, from concept screening and material testing to nonlinear ANSYS arming and release simulations and jump tests.",
       bullets: [
         "Designed and analyzed a sub-1.5 g elastic high-jumping robot (FR4 bow + latex, 10,000 mm³ volume cap). Stores 348 mJ of energy at a 0.85 fill factor, validated with nonlinear ANSYS FEA.",
         "Simulated release-to-take-off dynamics in ANSYS Transient Structural: 2.43 ms release, 16.9 m/s take-off, 46% of stored energy reaching the jump. About 49% of the kinetic energy went into strip vibration, which guided the band placement.",
@@ -1122,6 +1122,7 @@ window.SITE_CONTENT = {
       ],
       videosHeading: "Videos",
       videos: [
+        { video: "assets/img/projects/jumper/videos/jump-test-height.mp4", portrait: true, caption: "Jump test, full-height view: the launcher on the floor beside a vertical scale on the wall" },
         { video: "assets/img/projects/jumper/videos/jump-test-wide.mp4", portrait: true, caption: "Jump test, wide view: the jumper on its holder with the motor and electronics on the floor" },
         { video: "assets/img/projects/jumper/videos/jump-test-close.mp4", portrait: true, caption: "Jump test, close-up of the jumper on its holder" },
         { video: "assets/img/projects/jumper/videos/arming-deformation.mp4", caption: "ANSYS arming (Sim 1): total deformation as the bow is pulled down to 40.8 mm" },

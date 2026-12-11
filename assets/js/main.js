@@ -535,10 +535,17 @@
   const shortTitle = (s) => s.length > 32 ? s.slice(0, 30) + "…" : s;
   // Playable clips (native controls, so fullscreen comes for free). Nothing but
   // the first frame's metadata loads until a visitor presses play.
-  const videosHtml = (items, heading) => `
+  // Portrait clips (`portrait: true`) sit together in one three-across row at
+  // full frame; landscape clips follow in the usual two-column grid.
+  const videosHtml = (items, heading) => {
+    const fig = (v) => `
+        <figure class="video-item${v.portrait ? " video-item-portrait" : ""}"><video controls preload="metadata" playsinline src="${esc(v.video)}#t=0.1"></video>${v.caption ? `<figcaption>${esc(v.caption)}</figcaption>` : ""}</figure>`;
+    const portrait = items.filter((v) => v.portrait), landscape = items.filter((v) => !v.portrait);
+    return `
       <h4 class="detail-sub">${esc(heading || "Videos")}</h4>
-      <div class="video-grid">${items.map((v) => `
-        <figure class="video-item${v.portrait ? " video-item-portrait" : ""}"><video controls preload="metadata" playsinline src="${esc(v.video)}#t=0.1"></video>${v.caption ? `<figcaption>${esc(v.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`;
+      ${portrait.length ? `<div class="video-grid video-grid-portrait">${portrait.map(fig).join("")}</div>` : ""}
+      ${landscape.length ? `<div class="video-grid"${portrait.length ? ' style="margin-top:16px"' : ""}>${landscape.map(fig).join("")}</div>` : ""}`;
+  };
   // Click-to-enlarge photo grid used by sub-project and featured-project pages.
   const galleryHtml = (items, altFallback) => `
       <h4 class="detail-sub">Gallery</h4>
