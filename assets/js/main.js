@@ -1450,6 +1450,7 @@
           ${bookCredit(l) ? `<p class="book-credit">${bookCredit(l)}</p>` : ""}
           ${filled(l.why) ? `<p class="detail-summary">${esc(l.why)}</p>` : ""}
           ${filled(l.summary) ? `<p class="detail-summary">${esc(l.summary)}</p>` : ""}
+          ${filled(l.notebook) ? `<div class="project-links"><a href="${esc(l.notebook)}">Open notebook →</a></div>` : ""}
         </div>
       </div>`;
     if (chapters.length) {

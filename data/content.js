@@ -1875,6 +1875,9 @@ window.SITE_CONTENT = {
   //                            Blank values are simply not shown: fill them in.
   //   why                      one line on why you read it (card + page).
   //                            Blank = hidden.
+  //   notebook                 optional. Path to a standalone notebook page for the
+  //                            book (e.g. "reading/total-competition.html"). When
+  //                            set, the book's page shows an "Open notebook →" link.
   learnings: [
     {
       id: "hibbeler",
@@ -1924,7 +1927,8 @@ window.SITE_CONTENT = {
       edition: "",
       year: "",
       why: "",
-      image: "assets/img/books/total-competition-cover.jpg"
+      image: "assets/img/books/total-competition-cover.jpg",
+      notebook: "reading/total-competition.html"
     }
   ]
 };
