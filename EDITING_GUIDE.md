@@ -210,6 +210,22 @@ top of `data/notes.js`. Blank fields are hidden. A book with no chapters shows n
 book's page can be opened directly with `#reading/<book id>`. Text is
 written in your own words. Chapter figures were taken from your own study notes and carry a "Figure from ..." credit line.
 
+**Notebook pages.** A book can also link to a standalone notebook page styled like
+a OneNote page (the first one is `reading/total-competition.html`). To add one:
+
+1. Create `reading/<name>.html`. Copy `reading/total-competition.html` as the
+   starting point: it already has the header, theme toggle, "Paddock Library" back link
+   and the `.nb` notebook wrapper (styles in `assets/css/notebook.css`, theme toggle
+   in `assets/js/notebook-page.js`; the page does not load `main.js`). Paste your notes
+   inside the `<div class="notebook">`, one `<article id="...">` per OneNote page, plus
+   a matching link in the `.pages` list.
+2. In `data/content.js`, add `notebook: "reading/<name>.html"` to that book's entry in
+   `learnings`. The book's page then shows an "Open notebook →" link.
+
+Exception to the "no passages from the books" rule: notebook pages may include short
+direct quotes from the book, in italics (`<em>`), attributed, each under about
+15 words. Chapter entries in `data/notes.js` keep the existing rule.
+
 ## Things that live in code (rarely touched)
 
 - **Visual design/colors/spacing** — `assets/css/style.css`. The color
