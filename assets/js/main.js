@@ -1437,6 +1437,19 @@
     if (l) openBook(l, null);
   }
 
+  // "Career takeaways" and "Ideas worth borrowing" (string lists on a learnings
+  // entry), shown under the book head with the same star / bulb icons the
+  // notebook pages use as tags.
+  const PICK_STAR = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>`;
+  const PICK_BULB = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>`;
+  function bookPicks(l) {
+    const block = (items, icon, title) => Array.isArray(items) && items.length
+      ? `<div class="book-pick"><h3 class="book-pick-title">${icon}<span>${title}</span></h3><ul>${items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>`
+      : "";
+    const html = block(l.takeaways, PICK_STAR, "Career takeaways") + block(l.ideas, PICK_BULB, "Ideas worth borrowing");
+    return html ? `<div class="book-picks">${html}</div>` : "";
+  }
+
   function bookDetail(l) {
     const box = el("div", "detail book-detail");
     const chapters = chaptersOf(l);
@@ -1452,7 +1465,8 @@
           ${filled(l.summary) ? `<p class="detail-summary">${esc(l.summary)}</p>` : ""}
           ${filled(l.notebook) ? `<div class="project-links"><a href="${esc(l.notebook)}">Open notebook →</a></div>` : ""}
         </div>
-      </div>`;
+      </div>
+      ${bookPicks(l)}`;
     if (chapters.length) {
       const list = el("div", "chapter-list");
       list.innerHTML = chapters.map((c) => window.NotesRender.chapterHtml(l.id, c)).join("");

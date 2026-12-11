@@ -77,3 +77,13 @@
   .chapter-body.has-figs { grid-template-columns: minmax(0, 1fr); }
   .chapter-figs { max-width: 250px; }
 }
+
+/* Career takeaways / ideas worth borrowing, under the book head */
+.book-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 26px; align-items: start; }
+.book-pick { border: 1px solid var(--line); background: var(--bg-raised); padding: 16px 18px 6px; }
+.book-pick-title { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.book-pick-title svg { width: 15px; height: 15px; flex: none; }
+.book-pick ul { list-style: none; margin: 0; padding: 0; }
+.book-pick li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 1.5; color: var(--text-dim); }
+.book-pick li:first-child { border-top: 0; }
+@media (max-width: 860px) { .book-picks { grid-template-columns: minmax(0, 1fr); } }

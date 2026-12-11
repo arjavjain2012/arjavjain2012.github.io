@@ -1878,6 +1878,8 @@ window.SITE_CONTENT = {
   //   notebook                 optional. Path to a standalone notebook page for the
   //                            book (e.g. "reading/total-competition.html"). When
   //                            set, the book's page shows an "Open notebook →" link.
+  //   takeaways / ideas        optional lists of short strings. Shown on the book's page
+  //                            as "Career takeaways" and "Ideas worth borrowing".
   learnings: [
     {
       id: "hibbeler",
@@ -1928,7 +1930,26 @@ window.SITE_CONTENT = {
       year: "",
       why: "",
       image: "assets/img/books/total-competition-cover.jpg",
-      notebook: "reading/total-competition.html"
+      notebook: "reading/total-competition.html",
+      takeaways: [
+        "Following a rigorous and engaging process is a much more adaptable and sustainable approach than relying on one's own genius.",
+        "Give yourself time to improve the process. You have got to have a system where improvements can be developed. If problems recur several times, then it's got to have priority.",
+        "Ross's important principle in waging the battle of racing was respect for his competitors: \"I always assumed that they could be doing some things better than I was doing.\" So he kept asking what it was: better people, facilities, budgets? Who could he employ to improve his strength?",
+        "The wording of the regulation, the intention of the regulation, and the application of the regulation may be different things, because historically a regulation may have been assumed to be applied in a particular way.",
+        "Trust is something you have to be very conscious about. People have got to know that what you say you're going to do is what you do. They need to know they can trust you even if they don't agree with you.",
+        "Monday after a race — Team debrief with the race engineers and heads of departments — Starts by running quickly through a critical fault list. Every fault raised had an identity and a fault sheet, and had to be fixed by design or engineering and signed off. Everyone should have left with a clear picture of what happened at the weekend and the priorities for the next race.",
+        "He had a cost:performance slope, and if you did not meet it, that thing didn't happen. At one time it was around £100,000 per tenth of a second per lap, covering tooling, manufacturing, everything. There can be grey areas, where the engineers present a case that this is the first step towards something more important, and then you have to make a judgement call.",
+        "Develop and apply a set of rhythms and routines: these routines constantly reinforced alignment around a shared vision, clear accountabilities, and systems for constantly checking in on progress.",
+        "Define the line, and own it: understand the governance of your activity, define the line clearly for everyone, and operate up to it. Not a millimetre beyond what is acceptable, but equally not a millimetre short."
+      ],
+      ideas: [
+        "Strategy is but one level of a hierarchy. Military theory has evolved a hierarchy that acknowledges 4 levels: policy, strategy, the operational level and the tactical level.",
+        "Economic: live off the opponent's resources rather than your own. Sunzi rates one unit taken from the enemy as worth twenty of your own.",
+        "A parallel of Murphy's Law, the analogy of holey Swiss cheese: you put walls of Swiss cheese up and eventually all the holes line up somewhere and the arrow shoots through them.",
+        "As the rules mature and the interpretations get refined, everyone starts to do the same thing, and sometimes you get into more complex solutions to find the last fractions of a second.",
+        "In terms of innovation and technology applicable to road cars, a good crossover is methodology, and culture definitely crosses over. If you want to develop a concept and drive it forward at maximum pace, use Formula One. He highlights composite technology.",
+        "Just adopt! Respect the competition and learn from them: people, ideas, methods, anything that can make you more competitive."
+      ]
     }
   ]
 };

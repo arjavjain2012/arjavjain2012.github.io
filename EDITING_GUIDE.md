@@ -222,6 +222,12 @@ a OneNote page (the first one is `reading/total-competition.html`). To add one:
 2. In `data/content.js`, add `notebook: "reading/<name>.html"` to that book's entry in
    `learnings`. The book's page then shows an "Open notebook →" link.
 
+The book's page can also show your tagged notes. Add `takeaways: [...]` (the starred
+"Career takeaway" items) and `ideas: [...]` (the lightbulb "Idea worth borrowing" items)
+to the same `learnings` entry, one short string each. They appear as two lists under
+the cover as "Career takeaways" and "Ideas worth borrowing". The notebook page's back link
+points at `../#learnings` so visitors return to the Paddock Library section.
+
 Exception to the "no passages from the books" rule: notebook pages may include short
 direct quotes from the book, in italics (`<em>`), attributed, each under about
 15 words. Chapter entries in `data/notes.js` keep the existing rule.
