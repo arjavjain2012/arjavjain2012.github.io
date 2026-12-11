@@ -1434,7 +1434,13 @@
     const m = /^#reading\/([\w-]+)$/.exec(location.hash);
     if (!m || !modal.hidden) return;
     const l = (C.learnings || []).find((x) => x.id === m[1]);
-    if (l) openBook(l, null);
+    if (!l) return;
+    // A deep link has no matching element id, so the page would sit at the top
+    // behind the open card. Put the Paddock Library section behind it instead,
+    // so closing the card (or coming back from a notebook page) lands there.
+    const lib = document.getElementById("learnings");
+    if (lib) lib.scrollIntoView({ behavior: "instant", block: "start" });
+    openBook(l, null);
   }
 
   // "Career takeaways" and "Ideas worth borrowing" (string lists on a learnings

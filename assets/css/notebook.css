@@ -21,9 +21,12 @@
   background: var(--nb-page); color: var(--nb-ink);
   font-family: Calibri, "Aptos", "Segoe UI", Carlito, Arial, sans-serif; font-size: 15px; line-height: 1.45;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15), 0 12px 32px rgba(0, 0, 0, 0.18);
+  /* the page column keeps its tinted background down the whole sheet while the
+     list itself stays put (see .pages below) */
+  background: linear-gradient(to right, var(--nb-tab) 239px, var(--nb-rule) 239px 240px, var(--nb-page) 240px);
 }
 /* page list, like OneNote's page column */
-.nb .pages { flex: 0 0 240px; background: var(--nb-tab); border-right: 1px solid var(--nb-rule); padding: 12px 0; }
+.nb .pages { flex: 0 0 240px; align-self: flex-start; position: sticky; top: 76px; padding: 12px 0; }
 .nb .pages .section { display: flex; align-items: center; gap: 8px; padding: 6px 16px 12px; font-size: 14px; color: var(--nb-ink); }
 .nb .pages .section::before { content: ""; width: 5px; height: 18px; background: #2e74b5; border-radius: 2px; }
 .nb .pages a { display: block; padding: 8px 16px; color: var(--nb-ink); text-decoration: none; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -62,8 +65,8 @@
   .nb { padding-top: 80px; }
   .nb-inner { padding: 0; }
   .nb-back { margin-left: 18px; }
-  .nb .notebook { flex-direction: column; margin: 0; }
-  .nb .pages { flex: none; border-right: 0; border-bottom: 1px solid var(--nb-rule); display: flex; overflow-x: auto; padding: 6px 0; }
+  .nb .notebook { flex-direction: column; margin: 0; background: var(--nb-page); }
+  .nb .pages { flex: none; align-self: stretch; position: static; background: var(--nb-tab); border-bottom: 1px solid var(--nb-rule); display: flex; overflow-x: auto; padding: 6px 0; }
   .nb .pages .section { display: none; }
   .nb .pages a { overflow: visible; text-overflow: clip; padding: 8px 12px; flex: none; }
   .nb .content { padding: 20px 18px 48px; }
