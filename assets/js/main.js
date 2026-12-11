@@ -458,8 +458,10 @@
   // the page, so the site jumps up when the card closes. Step back with
   // automatic scroll restoration off and put the scroll position back ourselves.
   let keepY = null;
+  let pinActive = false;
   function selfGo(steps) {
-    keepY = window.scrollY;
+    // While the Paddock Library deep-link pin is active it owns the position.
+    keepY = pinActive ? null : window.scrollY;
     try { history.scrollRestoration = "manual"; } catch (e) {}
     selfNav = true;
     history.go(steps);
@@ -1458,9 +1460,45 @@
     // A deep link has no matching element id, so the page would sit at the top
     // behind the open card. Put the Paddock Library section behind it instead,
     // so closing the card (or coming back from a notebook page) lands there.
-    const lib = document.getElementById("learnings");
-    if (lib) lib.scrollIntoView({ behavior: "instant", block: "start" });
+    pinToLibrary();
     openBook(l, null);
+  }
+  // Content above the Paddock Library (images, tiles) keeps loading and growing
+  // after the first jump, which pushed the section down behind the card (and
+  // made the page look like it had scrolled up once the card closed). So keep
+  // the section pinned to the top while the page settles, and let go as soon as
+  // the card is closed and the visitor scrolls or a few seconds have passed.
+  function pinToLibrary() {
+    const lib = document.getElementById("learnings");
+    if (!lib) return;
+    try { history.scrollRestoration = "manual"; } catch (e) {}
+    const place = () => lib.scrollIntoView({ behavior: "instant", block: "start" });
+    let on = true;
+    pinActive = true;
+    let deadline = performance.now() + 4000;
+    const events = ["wheel", "touchstart", "keydown", "pointerdown"];
+    const stop = () => {
+      if (!on) return;
+      on = false;
+      pinActive = false;
+      ro.disconnect();
+      clearInterval(timer);
+      events.forEach((t) => removeEventListener(t, onInput, true));
+      try { history.scrollRestoration = "auto"; } catch (e) {}
+    };
+    // Input inside the open card is not a page scroll, so only count it once closed.
+    const onInput = () => { if (modal.hidden) stop(); };
+    const ro = new ResizeObserver(() => { if (on) place(); });
+    ro.observe(document.body);
+    ro.observe(document.documentElement);
+    events.forEach((t) => addEventListener(t, onInput, { capture: true, passive: true }));
+    // The card closing starts a fresh settling window; a late layout shift in
+    // that window is still corrected, a deliberate scroll ends it.
+    const timer = setInterval(() => {
+      if (!modal.hidden) deadline = performance.now() + 2500;
+      else if (performance.now() > deadline) stop();
+    }, 250);
+    place();
   }
 
   // "Career takeaways" and "Ideas worth borrowing" (string lists on a learnings
