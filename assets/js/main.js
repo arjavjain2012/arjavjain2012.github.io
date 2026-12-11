@@ -452,6 +452,26 @@
   // already animated; any other popstate is the browser/phone back button, and
   // gets the same collapse animation before the view changes.
   let selfNav = false;
+  // Closing a card steps browser history back (the card pushed an entry). Left
+  // alone, the browser may restore that older entry's saved scroll position,
+  // which after arriving from another page (e.g. a notebook) can be the top of
+  // the page, so the site jumps up when the card closes. Step back with
+  // automatic scroll restoration off and put the scroll position back ourselves.
+  let keepY = null;
+  function selfGo(steps) {
+    keepY = window.scrollY;
+    try { history.scrollRestoration = "manual"; } catch (e) {}
+    selfNav = true;
+    history.go(steps);
+  }
+  function keepScroll() {
+    const y = keepY;
+    keepY = null;
+    const fix = () => { if (y !== null && Math.abs(window.scrollY - y) > 2) window.scrollTo({ top: y, behavior: "instant" }); };
+    fix();
+    requestAnimationFrame(fix);
+    setTimeout(() => { fix(); try { history.scrollRestoration = "auto"; } catch (e) {} }, 120);
+  }
   // A closed card's content stays in the DOM, so stop any video still playing.
   const pauseModalVideos = () => modalBody.querySelectorAll("video").forEach((v) => v.pause());
   function closeModal() {
@@ -463,12 +483,12 @@
       modal.hidden = true;
       document.body.classList.remove("modal-open");
       stack = [];
-      if (depth) { selfNav = true; history.go(-depth); }
+      if (depth) selfGo(-depth);
     };
     morphClose(top, finish, true);
   }
   function popView() {
-    morphClose(stack[stack.length - 1], () => { selfNav = true; history.back(); }, false);
+    morphClose(stack[stack.length - 1], () => selfGo(-1), false);
   }
   modalBack.addEventListener("click", popView);
   $("#modalClose").addEventListener("click", closeModal);
@@ -481,7 +501,7 @@
   let backClosing = false, backTarget = 0;
   window.addEventListener("popstate", (e) => {
     const depth = (e.state && e.state.modalDepth) || 0;
-    if (selfNav) { selfNav = false; applyDepth(depth); return; }
+    if (selfNav) { selfNav = false; applyDepth(depth); keepScroll(); return; }
     // Browser/phone back while a card is open: collapse the top card the same
     // way the cross does, then land on the level history moved to. A second
     // back during the animation just retargets where it lands.
@@ -1491,7 +1511,7 @@
         ${bookCredit(l) ? `<div class="book-by">${bookCredit(l)}</div>` : ""}
         ${filled(l.why) ? `<p class="book-why">${esc(l.why)}</p>` : ""}
         <div class="book-foot">
-          <span class="tile-cta">${n ? "Open notes" : "Open"} →</span>
+          <span class="tile-cta">Open notes →</span>
         </div>
       </div>`, (tile) => openBook(l, tile), "book-card"));
   });
