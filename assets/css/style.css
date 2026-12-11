@@ -48,18 +48,11 @@
   --teal: #1c6690;
   --placeholder: #93690a;
 }
-/* The nav bar stays navy regardless of theme (see note above), so
-   re-scope the text tokens back to their light-on-dark values for
-   everything nested inside it — otherwise it'd inherit the light
-   theme's dark text color onto its own dark background. Cards/tiles now
-   flip to light along with --bg-raised/--bg-card above, so they don't
-   need this — they just follow the normal (now light-theme) text colors. */
-:root[data-theme="light"] header.nav {
-  --text: #eef3f7;
-  --text-dim: #a9c2d6;
-  --text-faint: #6d90ab;
-  --accent: #ef7a6e;
-}
+/* The top bar follows the theme: pale in light mode. The AJ logo mark is
+   off-white with a black counter (made for a dark bar), so invert its
+   lightness here while keeping the coral speed lines coral. */
+:root[data-theme="light"] header.nav { background: rgba(238, 241, 244, 0.92); }
+:root[data-theme="light"] .nav-logo-mark { filter: invert(1) hue-rotate(180deg); }
 /* Company logos in Experience cards are white-on-transparent (built for
    a dark card); on a light card force them to a dark silhouette instead
    so they stay visible. This also overrides Log9's own colors in light
@@ -1084,9 +1077,10 @@ body.modal-open { overflow: hidden; }
 /* Top bar on phones/tablets. */
 @media (max-width: 1080px) {
   /* At 88% opacity, section headings scrolling underneath showed through
-     behind the search box and icons. The bar is navy in both themes, so a
-     solid navy fill is safe. */
+     behind the search box and icons. The bar is dark in dark theme (pale in light, below), so a
+     solid fill is safe. */
   header.nav { background: rgb(11, 13, 16); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  :root[data-theme="light"] header.nav { background: #eef1f4; }
   /* The dropdown menu carries the nav's light-on-navy text in both themes,
      but its background followed --bg-raised, which is white in light mode,
      leaving pale text on white. Keep it navy like the bar above it. */
