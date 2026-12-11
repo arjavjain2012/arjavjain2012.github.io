@@ -1147,8 +1147,8 @@ body.modal-open { overflow: hidden; }
 .gn-name { font-family: var(--display); font-weight: 500; transition: color 0.15s; }
 .gn-label:hover .gn-name, .gn-label.hov .gn-name, .gn-label:focus-visible .gn-name { color: var(--accent); }
 .gn-label:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
-.gn-d-strip .gn-name { font-size: max(11px, calc(100cqw * 0.01136)); }
-.gn-d-menu .gn-name { font-size: max(10.5px, calc(100cqw * 0.0145)); }
+.gn-d-strip .gn-name { font-size: max(13px, calc(100cqw * 0.0138)); }
+.gn-d-menu .gn-name { font-size: max(11px, calc(100cqw * 0.0150)); }
 
 /* floating window under the hamburger. It always carries the navy "chassis"
    look of the top bar, so it keeps light-on-dark colours in both themes. */
@@ -1156,7 +1156,7 @@ body.modal-open { overflow: hidden; }
   --bg: rgb(11, 13, 16); --teal: #8fc7e8; --accent: #ef7a6e;
   --text: #eef3f7; --text-faint: #6d90ab;
   position: fixed; top: 60px; right: 28px; z-index: 900;
-  width: min(880px, calc(100vw - 16px));
+  width: min(1000px, calc(100vw - 16px));
   padding: 16px 22px 20px;
   background: var(--bg); color: var(--text);
   border: 1px solid var(--line);
@@ -1170,7 +1170,7 @@ body.modal-open { overflow: hidden; }
   .gn-d-mobile { display: block; max-width: 520px; margin: 0; container-type: normal; }
   .gn-d-mobile svg { width: 176px; height: 600px; }
   .gn-d-mobile .gn-label { left: 200px; right: 0; min-height: 44px; display: flex; align-items: center; white-space: normal; }
-  .gn-d-mobile .gn-name { font-size: 14px; }
+  .gn-d-mobile .gn-name { font-size: 16px; }
 }
 /* light theme: the floating window follows the page instead of staying navy */
 :root[data-theme="light"] .gn-pop {

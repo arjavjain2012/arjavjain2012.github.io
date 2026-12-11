@@ -1075,8 +1075,8 @@ window.SITE_CONTENT = {
         { video: "assets/img/projects/jumper/videos/jump-test-close.mp4", portrait: true, caption: "Jump test, close-up of the jumper on its holder" },
         { video: "assets/img/projects/jumper/videos/arming-deformation.mp4", caption: "ANSYS arming (Sim 1): total deformation as the bow is pulled down to 40.8 mm" },
         { video: "assets/img/projects/jumper/videos/arming-stress.mp4", caption: "ANSYS arming (Sim 1): combined stress over the same stroke, 394 MPa at full stroke" },
-        { video: "assets/img/projects/jumper/videos/release-deformation.mp4", caption: "ANSYS release (Sim 2): total deformation over the 8 ms release, slowed down" },
-        { video: "assets/img/projects/jumper/videos/release-stress.mp4", caption: "ANSYS release (Sim 2): combined stress, 589 MPa peak up to take-off (the colour scale also covers motion after take-off)" }
+        { video: "assets/img/projects/jumper/videos/release-deformation.mp4", caption: "ANSYS release (Sim 2): total deformation over the first 2.6 ms of the release, slowed down" },
+        { video: "assets/img/projects/jumper/videos/release-stress.mp4", caption: "ANSYS release (Sim 2): combined stress over the first 2.6 ms of the release (589 MPa peak up to take-off; the colour scale spans the full run)" }
       ],
       tools: [
         { name: "ANSYS Mechanical (APDL)" },
