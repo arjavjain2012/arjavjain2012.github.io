@@ -6,8 +6,8 @@ how much content each section holds (sqrt of item count). Outputs JSON the site
 uses to draw and rotate the gears.
 """
 import math
-SECS=[("#experience","Work Experience",3),("#fsae","FSAE",3),("#thesis","Thesis",2),("#projects","Featured Projects",13),
-      ("#leadership","Leadership",2),("#education","Education &amp; Awards",14),("#toolkit","Software &amp; Manufacturing",12),("#learnings","Paddock Library",3)]
+SECS=[("#experience","Work Experience",3),("#fsae","FSAE",3),("#thesis","Thesis",2),("#projects","Featured Projects",17),
+      ("#leadership","Leadership",2),("#education","Education &amp; Awards",14),("#toolkit","Software &amp; Manufacturing",12),("#learnings","Paddock Library",5)]
 def gear_path(n,r,m):
     ro=r+m; rr=r-1.25*m; a=2*math.pi/n; pts=[]
     for k in range(n):
