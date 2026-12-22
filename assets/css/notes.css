@@ -122,8 +122,34 @@
 .sheet-actions { margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 8px; }
 .sheet-actions a { font-family: var(--mono); font-size: 11.5px; color: var(--accent); text-decoration: none; border: 1px solid var(--accent); border-radius: var(--radius); padding: 6px 10px; }
 .sheet-actions a:hover, .sheet-actions a:focus-visible { background: rgba(239, 122, 110, 0.12); outline: none; }
+/* Grid sheets: caption and links over the picture, on a see-through dark wash, as on the
+   FSAE sub-project cards. Colours are fixed because the wash is dark in both themes. */
+.sheet-tile { position: relative; overflow: hidden; }
+.sheet-tile > img { display: block; width: 100%; height: auto; transition: transform 0.5s ease; }
+.sheet-tile figcaption { position: absolute; inset: 0; justify-content: center; align-items: center; text-align: center; padding: 16px; background: rgba(0, 0, 0, 0.64); color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); transition: background 0.25s ease; }
+.sheet-tile .sheet-title { font-size: 17px; }
+.sheet-tile .sheet-chapter { color: #6fd0c4; }
+.sheet-tile .sheet-caption { max-width: 34ch; color: rgba(255, 255, 255, 0.9); }
+.sheet-tile .sheet-actions { margin-top: 6px; justify-content: center; }
+.sheet-tile .sheet-actions a { color: #f4948a; border-color: #f4948a; background: rgba(0, 0, 0, 0.4); }
+.sheet-tile .sheet-actions a:hover, .sheet-tile .sheet-actions a:focus-visible { color: #111; background: #f4948a; }
+@media (hover: hover) {
+  .sheet-tile:hover > img { transform: scale(1.05); }
+  .sheet-tile:hover figcaption { background: rgba(0, 0, 0, 0.52); }
+}
 @media (max-width: 980px) { .sheet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .sheet-grid { gap: 12px; } .sheet-card figcaption { padding: 8px; } .sheet-title { font-size: 13.5px; } .sheet-caption { font-size: 12px; } }
+/* Phone grid cards are small: everything on the wash has to fit inside the picture. */
+@media (max-width: 620px) {
+  .sheet-tile figcaption { gap: 4px; }
+  .sheet-tile .sheet-title { font-size: 12.5px; }
+  .sheet-tile .sheet-chapter { font-size: 10px; }
+  .sheet-tile .sheet-caption { font-size: 11px; line-height: 1.35; }
+  .sheet-tile .sheet-actions { gap: 4px; margin-top: 2px; }
+  .sheet-tile .sheet-actions a { font-size: 10px; padding: 4px 5px; }
+}
+/* The narrowest phones: one sheet per row so nothing is clipped. */
+@media (max-width: 360px) { .sheet-grid { grid-template-columns: minmax(0, 1fr); } }
 
 @media (max-width: 620px) {
   .book-head { grid-template-columns: minmax(0, 1fr); gap: 18px; }
