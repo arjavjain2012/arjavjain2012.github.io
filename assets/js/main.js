@@ -1517,9 +1517,12 @@
   function bookDetail(l) {
     const box = el("div", "detail book-detail");
     const chapters = chaptersOf(l);
+    // A sheet marked `lead` (the book's 00 reference sheet) sits beside the cover, on the right.
+    const lead = chapters.find((c) => c.sheet && c.lead);
+    const rest = chapters.filter((c) => c !== lead);
     // Credit (title, author, edition) sits at the top of the page, beside the cover.
     box.innerHTML = `
-      <div class="book-head">
+      <div class="book-head${lead ? " has-lead" : ""}">
         <div class="detail-hero book-hero"><img src="${esc(l.image)}" alt="Cover of ${esc(l.title)}"></div>
         <div class="book-meta">
           ${filled(l.topic) ? `<div class="detail-kicker">${esc(l.topic)}</div>` : ""}
@@ -1529,12 +1532,13 @@
           ${filled(l.summary) ? `<p class="detail-summary">${esc(l.summary)}</p>` : ""}
           ${filled(l.notebook) ? `<div class="project-links"><a href="${esc(l.notebook)}">Open notebook →</a></div>` : ""}
         </div>
+        ${lead ? `<div class="book-lead">${window.NotesRender.chapterHtml(l.id, lead)}</div>` : ""}
       </div>
       ${bookPicks(l)}`;
-    if (chapters.length) {
+    if (rest.length) {
       // A book made of full note sheets is a grid of them; otherwise drop-downs.
-      const list = el("div", chapters.every((c) => c.sheet) ? "sheet-grid" : "chapter-list");
-      list.innerHTML = chapters.map((c) => window.NotesRender.chapterHtml(l.id, c)).join("");
+      const list = el("div", rest.every((c) => c.sheet) ? "sheet-grid" : "chapter-list");
+      list.innerHTML = rest.map((c) => window.NotesRender.chapterHtml(l.id, c)).join("");
       box.appendChild(list);
     }
     return box;

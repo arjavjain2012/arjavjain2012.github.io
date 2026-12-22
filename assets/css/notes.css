@@ -33,6 +33,17 @@
 .book-hero img { aspect-ratio: 7 / 10; width: 100%; object-fit: cover; background: var(--bg-raised); }
 .book-meta .detail-kicker { margin-top: 0; }
 .book-credit { margin: 0 0 14px; font-size: 15px; color: var(--text-dim); }
+/* A book with a lead sheet: cover, title, then the sheet at the cover's width on the right. */
+.book-head.has-lead { grid-template-columns: 220px minmax(0, 1fr) 220px; }
+.book-lead .sheet-card { width: 100%; }
+@media (max-width: 860px) { .book-head.has-lead { grid-template-columns: 170px minmax(0, 1fr) 170px; gap: 18px; } }
+/* Phones: cover and lead sheet side by side, title under the cover. */
+@media (max-width: 620px) {
+  .book-head.has-lead { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 14px 12px; }
+  .book-head.has-lead .book-hero { grid-column: 1; grid-row: 1; width: auto; }
+  .book-head.has-lead .book-meta { grid-column: 1; grid-row: 2; }
+  .book-head.has-lead .book-lead { grid-column: 2; grid-row: 1 / span 2; }
+}
 
 /* ---------- Chapter entries ---------- */
 .chapter-list { display: flex; flex-direction: column; gap: 10px; margin-top: 30px; }
