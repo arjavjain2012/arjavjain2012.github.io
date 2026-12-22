@@ -19,7 +19,7 @@
  *   }
  *
  * An entry can instead be a full note sheet: { title, chapter, caption, sheet: "<preview image>", pdf: "<download>" }.
- * Its drop-down shows the sheet itself with a download button.
+ * A book made of sheets shows them as a picture grid with download links.
  *
  * Text markup: **bold** and *italic*.
  * Rules: no figures, tables or passages from the books, and no end-of-chapter

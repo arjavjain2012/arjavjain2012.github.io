@@ -208,7 +208,7 @@ date_read, big_idea, surprised_me, in_practice, rules_of_thumb, open_question,
 and optional `figures`: one or two images shown at the top of the chapter, and an optional one-line `teaser` shown under the title while collapsed). Each chapter is a drop-down: only its title shows until it is clicked. The field list is at the
 top of `data/notes.js`. Blank fields are hidden. A book with no chapters shows none, and a
 book's page can be opened directly with `#reading/<book id>`. Text is
-written in your own words. An entry can also be a full note sheet (`title`, `chapter`, `caption`, `sheet` preview image, `pdf`): its drop-down shows the sheet with "Open full size" and "Download PDF". Hibbeler uses these; previews are in `assets/img/reading/hibbeler-sheets/` and PDFs in `assets/docs/reading/hibbeler/`.
+written in your own words. An entry can also be a full note sheet (`title`, `chapter`, `caption`, `sheet` preview image, `pdf`): a book made of these shows them as a picture grid (click to enlarge) with "Full size" and "PDF" links. Hibbeler uses these; previews are in `assets/img/reading/hibbeler-sheets/` and PDFs in `assets/docs/reading/hibbeler/`.
 
 **Notebook pages.** A book can also link to a standalone notebook page styled like
 a OneNote page (the first one is `reading/total-competition.html`). To add one:

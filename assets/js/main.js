@@ -806,12 +806,12 @@
   // card (a zoom badge is added to the hero). Safe to call more than once on
   // the same content — each element is wired only once.
   function wireGalleryLightboxes(root) {
-    root.querySelectorAll(".gallery-item, .detail-hero, .chapter-fig").forEach((fig) => {
+    root.querySelectorAll(".gallery-item, .detail-hero, .chapter-fig, .sheet-zoom").forEach((fig) => {
       if (fig.dataset.zoomWired) return;
       const img = fig.querySelector("img");
       if (!img || /placeholder/.test(img.getAttribute("src") || "")) return;
       fig.dataset.zoomWired = "1";
-      if (fig.classList.contains("detail-hero") || fig.classList.contains("chapter-fig")) fig.insertAdjacentHTML("beforeend", ZOOM_ICON_BADGE);
+      if (["detail-hero", "chapter-fig", "sheet-zoom"].some((c) => fig.classList.contains(c))) fig.insertAdjacentHTML("beforeend", ZOOM_ICON_BADGE);
       fig.tabIndex = 0;
       fig.setAttribute("role", "button");
       fig.addEventListener("click", () => openImageLightbox(fig));
@@ -1532,7 +1532,8 @@
       </div>
       ${bookPicks(l)}`;
     if (chapters.length) {
-      const list = el("div", "chapter-list");
+      // A book made of full note sheets is a grid of them; otherwise drop-downs.
+      const list = el("div", chapters.every((c) => c.sheet) ? "sheet-grid" : "chapter-list");
       list.innerHTML = chapters.map((c) => window.NotesRender.chapterHtml(l.id, c)).join("");
       box.appendChild(list);
     }
