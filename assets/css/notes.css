@@ -67,6 +67,15 @@
 .chapter-body.has-figs { display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: 6px 28px; align-items: start; }
 .chapter-figs { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
 
+/* Full note sheets (A3 portrait) inside a drop-down */
+.sheet-caption { margin: 4px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--text-dim); }
+.sheet-body { padding-top: 16px; }
+.sheet-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.sheet-actions a { font-family: var(--mono); font-size: 12px; color: var(--accent); text-decoration: none; border: 1px solid var(--accent); border-radius: var(--radius); padding: 8px 12px; }
+.sheet-actions a:hover, .sheet-actions a:focus-visible { background: rgba(239, 122, 110, 0.12); outline: none; }
+.sheet-preview { display: block; cursor: zoom-in; border: 1px solid var(--line); }
+.sheet-preview img { display: block; width: 100%; height: auto; }
+
 @media (max-width: 620px) {
   .book-head { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .book-hero { width: 150px; }

@@ -25,7 +25,31 @@
     ? `<li>${fmt(r.rule || "")}${has(r.holds) ? ` <span class="chapter-holds">Holds when: ${fmt(r.holds)}</span>` : ""}</li>`
     : `<li>${fmt(r)}</li>`;
 
+  // A full note sheet: the same drop-down, holding the sheet and its download.
+  // The caption stays visible whether the entry is open or closed.
+  function sheetHtml(bookId, c) {
+    const slug = chapterSlug(c);
+    return `<details class="chapter" id="reading-${esc(bookId)}-${esc(slug)}" data-slug="${esc(slug)}">
+      <summary class="chapter-head">
+        <div class="chapter-headtext">
+          <h3 class="chapter-title">${fmt(c.title || "")}</h3>
+          ${has(c.caption) ? `<p class="sheet-caption">${fmt(c.caption)}</p>` : ""}
+        </div>
+        ${has(c.chapter) ? `<span class="chapter-meta">${esc(c.chapter)}</span>` : ""}
+        <span class="chapter-chev" aria-hidden="true"></span>
+      </summary>
+      <div class="chapter-body sheet-body">
+        <div class="sheet-actions">
+          <a href="${esc(c.sheet)}" target="_blank" rel="noopener">Open full size ↗</a>
+          ${has(c.pdf) ? `<a href="${esc(c.pdf)}" download>Download PDF ↓</a>` : ""}
+        </div>
+        <a class="sheet-preview" href="${esc(c.sheet)}" target="_blank" rel="noopener"><img src="${esc(c.sheet)}" alt="${esc((c.title || "") + " note sheet")}" width="1684" height="2380" loading="lazy"></a>
+      </div>
+    </details>`;
+  }
+
   function chapterHtml(bookId, c) {
+    if (has(c.sheet)) return sheetHtml(bookId, c);
     const slug = chapterSlug(c);
     const rules = (c.rules_of_thumb || []).filter((r) => has(typeof r === "object" && r ? r.rule : r));
     // One or two figures per chapter: `figures: [...]`, or a single `figure: {...}`.

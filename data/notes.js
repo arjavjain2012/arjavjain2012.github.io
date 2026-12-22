@@ -18,6 +18,9 @@
  *     figures:        [{ src: "assets/img/reading/<book>/<file>.jpg", caption: "...", credit: "..." }]   // 1-2 images, shown at the top of the chapter (.svg, .png, .jpg)
  *   }
  *
+ * An entry can instead be a full note sheet: { title, chapter, caption, sheet: "<preview image>", pdf: "<download>" }.
+ * Its drop-down shows the sheet itself with a download button.
+ *
  * Text markup: **bold** and *italic*.
  * Rules: no figures, tables or passages from the books, and no end-of-chapter
  * problems or solutions. A book with no chapters yet simply shows none.
@@ -92,204 +95,116 @@ window.NOTES = {
     id: "hibbeler",
     chapters: [
       {
-        title: "Ch. 3: Mechanical Properties of Materials",
-        teaser: "Upgrading the steel buys strength, not stiffness: E barely changes across grades.",
-        figures: [
-          { src: "assets/img/reading/hibbeler/ch3-1.jpg", caption: "Stress–strain diagram for a ductile steel, with its regions marked.", credit: "Figure from R. C. Hibbeler, Mechanics of Materials" },
-          { src: "assets/img/reading/hibbeler/ch3-2.jpg", caption: "S–N curves for steel and aluminum.", credit: "Figure from R. C. Hibbeler, Mechanics of Materials" }
-        ],
-        big_idea: "The stress–strain test gives most of what a designer needs: stiffness (E), where yielding starts, and how much energy a material absorbs elastically (resilience) and up to fracture (toughness). Time and repetition add two more failure modes, creep and fatigue.",
-        surprised_me: "Stiffness barely depends on grade: nearly all steels, from mild to tool steel, have about the same E. Upgrading the steel buys strength, not stiffness. \"Ductile\" isn't a fixed label either: carbon content and temperature change it, and under cyclic loading a ductile metal fractures as if it were brittle.",
-        in_practice: "If a part is deflection-limited, changing the steel grade won't help; change the geometry. For brittle materials such as cast iron and concrete, design around their much higher compressive strength, and reinforce concrete wherever it sees tension.",
-        rules_of_thumb: [
-          "Define yield with the 0.2% offset. *Holds for* materials without a distinct yield point.",
-          "Steel has a true endurance limit (the S-N curve flattens); aluminum does not, so its fatigue strength is quoted at a fixed cycle count. *Holds for* typical structural alloys.",
-          "Brittle fracture strength is an average over tests, not a sharp value. *Holds because* cracks start at randomly placed flaws."
-        ],
-        open_question: "For fatigue-critical parts, how much of the margin comes from the choice of Goodman, Soderberg or Gerber, compared with surface finish and notches?"
+        title: "Fundamental Equations",
+        chapter: "App. A, C",
+        caption: "The core equations by topic, plus section properties and beam slope and deflection tables.",
+        sheet: "assets/img/reading/hibbeler-sheets/01-fundamental-equations.png",
+        pdf: "assets/docs/reading/hibbeler/Hibbeler-01-fundamental-equations.pdf"
       },
       {
-        title: "Ch. 4: Axial Load",
-        teaser: "Stress concentrations depend only on geometry; whether they matter depends on the loading.",
-        figures: [
-          { src: "assets/img/reading/hibbeler/ch4-1.jpg", caption: "How the stress under a load spreads out until it is uniform.", credit: "Figure from R. C. Hibbeler, Mechanics of Materials" },
-          { src: "assets/img/reading/hibbeler/ch4-2.jpg", caption: "Stress flow around changes of cross-section.", credit: "Figure from R. C. Hibbeler, Mechanics of Materials" }
-        ],
-        big_idea: "Simple P/A analysis works away from the load points (Saint-Venant). Problems with more supports than equilibrium can solve are closed with compatibility of displacements. Real geometry adds stress concentrations, and whether they matter depends on the material and the loading.",
-        surprised_me: "The stress concentration factor depends only on geometry, not material, but whether you need it depends on both. A ductile part under static load can ignore it because local yielding spreads the stress; the same part under fatigue cannot.",
-        in_practice: "Apply K for brittle materials and for anything cyclically loaded; for ductile parts under static load, yielding and strain hardening give reserve. Expect residual stresses whenever a statically indeterminate member is loaded past yield and released, because the supports stop it springing back fully. Model that as a loading superposed with an elastic unloading.",
-        rules_of_thumb: [
-          "P/A is reliable at a distance of at least the largest cross-section dimension (the width, not the thickness) from the load. *Holds for* loads with the same statically equivalent resultant applied over the same region.",
-          "Superposition is valid only if response is linear in load and the geometry doesn't change much.",
-          "An elastic–perfectly-plastic model is conservative. *Holds because* real metals strain-harden after yielding."
-        ],
-        open_question: "How close do elastoplastic superposition estimates of residual stress come to measured values in press-fit or welded assemblies?"
+        title: "Stress & Strain",
+        chapter: "Ch 1–2",
+        caption: "Internal loads, stress at a point, strain from geometry, and two ways to build in safety.",
+        sheet: "assets/img/reading/hibbeler-sheets/02-stress-and-strain.png",
+        pdf: "assets/docs/reading/hibbeler/Hibbeler-02-stress-and-strain.pdf"
       },
       {
-        title: "Ch. 5: Torsion",
-        teaser: "In a non-circular shaft, peak shear sits nearest the axis, not farthest.",
-        figures: [
-          { src: "assets/img/reading/hibbeler/ch5-1.jpg", caption: "Warping of a non-circular shaft under torque.", credit: "Figure from R. C. Hibbeler, Mechanics of Materials" },
-          { src: "assets/img/reading/hibbeler/ch5-2.jpg", caption: "Typical stress-concentration sites on shafts: couplings, keyways and shoulder fillets.", credit: "Figure from R. C. Hibbeler, Mechanics of Materials" }
-        ],
-        big_idea: "The torsion formula applies only to circular, homogeneous, linear-elastic shafts. Anything else needs its own model: non-circular sections warp, closed thin-walled tubes are handled with shear flow, and changes in section need concentration factors.",
-        surprised_me: "In a non-circular shaft the corners carry zero shear stress, and the maximum sits on the edge at the point closest to the shaft axis, the opposite of the \"farthest from centre\" intuition from round shafts. In a thin-walled tube the shear flow is the same all the way around, so the highest stress is wherever the wall is thinnest.",
-        in_practice: "For thin-walled closed sections, check the thinnest wall first. Apply torsional stress concentration factors at couplings, keyways and shoulder fillets when the shaft is brittle or cyclically loaded; for large static loads on ductile shafts, yielding evens out the stress.",
-        rules_of_thumb: [
-          "The fully plastic torque is about 1.33× the maximum elastic torque. *Holds for* a solid circular shaft of elastic–perfectly-plastic material.",
-          "Torque produces shear on the axial plane as well as on the cross-section. *Holds for* any twisted shaft; it matters for materials weak along one direction."
-        ],
-        open_question: "How much does warping restraint at real end fittings change the torsional stiffness of non-circular links?"
+        title: "Material Properties",
+        chapter: "Ch 3",
+        caption: "What a tension test tells you, and how temperature, carbon and work hardening change it.",
+        sheet: "assets/img/reading/hibbeler-sheets/03-material-properties.png",
+        pdf: "assets/docs/reading/hibbeler/Hibbeler-03-material-properties.pdf"
       },
       {
-        title: "Ch. 6: Bending",
-        teaser: "Across a two-material interface, strain is continuous but stress jumps.",
-        figures: [
-          { src: "assets/img/reading/hibbeler/ch6-1.jpg", caption: "Cross-sections staying plane as a bar bends.", credit: "Figure from R. C. Hibbeler, Mechanics of Materials" },
-          { src: "assets/img/reading/hibbeler/ch6-2.jpg", caption: "Stress distribution as a beam is bent past yield.", credit: "Figure from R. C. Hibbeler, Mechanics of Materials" }
-        ],
-        big_idea: "Plane sections stay plane, so strain varies linearly through the depth and the neutral axis runs through the centroid; the flexure formula follows from that. The chapter then extends it to moments off the principal axes, beams made of two materials, curved beams, and bending past yield.",
-        surprised_me: "In a composite beam the strain is continuous across the interface but the stress jumps, because E jumps. The transformed-section method (widen the stiffer material by n, then multiply its stress back by n) turns it into a one-material problem.",
-        in_practice: "For an arbitrary section, find the principal axes first, resolve the moment onto them and superpose. For reinforced concrete, assume the concrete carries no tension and put the steel as far from the neutral axis as the required cover allows. A beam has reserve beyond first yield (the shape factor), which is why ductile beams under static load tolerate stress concentrations.",
-        rules_of_thumb: [
-          "The straight-beam flexure formula is fine for a curved beam whose radius is over about 5× its depth. *Holds for* curved members; below that, strain is hyperbolic and the curved-beam formula is needed.",
-          "Radial stress in a curved beam can be ignored. *Holds for* solid sections, not for I-sections built from thin plates.",
-          "Stress concentration factors apply only while the material stays elastic. *Holds for* brittle or fatigue-loaded parts; yielding lowers the real peak."
-        ],
-        open_question: "When is a transformed-section hand calculation good enough for a bonded multi-material beam, and when is FEA needed?"
+        title: "Theories of Failure",
+        chapter: "Ch 3, 10",
+        caption: "Tresca, von Mises, Rankine and Mohr side by side, with creep and fatigue.",
+        sheet: "assets/img/reading/hibbeler-sheets/04-theories-of-failure.png",
+        pdf: "assets/docs/reading/hibbeler/Hibbeler-04-theories-of-failure.pdf"
       },
       {
-        title: "Ch. 7: Transverse Shear",
-        teaser: "Load a channel through its centroid and it twists as well as bends.",
-        figures: [
-          { src: "assets/img/reading/hibbeler/ch7-1.jpg", caption: "Shear-flow distribution through a wide-flange section.", credit: "Figure from R. C. Hibbeler, Mechanics of Materials" },
-          { src: "assets/img/reading/hibbeler/ch7-2.jpg", caption: "A channel loaded away from its shear center bends and twists.", credit: "Figure from R. C. Hibbeler, Mechanics of Materials" }
-        ],
-        big_idea: "Shear in a beam acts on both the cross-section and the longitudinal planes, and the shear formula estimates it within clear limits. In built-up and thin-walled members the useful quantity is shear flow (force per unit length), which sizes the fasteners and shows where a section wants to twist.",
-        surprised_me: "Loading a channel through its centroid makes it twist as well as bend. To bend it without twisting, the load has to pass through the shear center, which can sit outside the section and always lies on an axis of symmetry.",
-        in_practice: "Size nails, bolts or welds in built-up beams from the shear flow and their spacing. For open thin-walled sections such as channels, bring loads in at the shear center or accept twist. In timber, expect horizontal splitting at the neutral axis near the supports, where shear is highest and wood is weak along the grain.",
-        rules_of_thumb: [
-          "Maximum shear stress is at the neutral axis. *Holds for* typical solid sections.",
-          "The shear formula loses accuracy for wide, flat sections and at flange–web junctions. *Holds because* of the large width-to-depth ratio or the sudden change in section.",
-          "Shear flow varies linearly along segments perpendicular to the shear force and parabolically along segments parallel or inclined to it."
-        ],
-        open_question: "How far does weld-flange flexibility move the effective shear center of a spot-welded hat section from its ideal location?"
+        title: "Axial Load",
+        chapter: "Ch 4",
+        caption: "Bars as springs: deformation, indeterminate members, thermal stress and stress concentration.",
+        sheet: "assets/img/reading/hibbeler-sheets/05-axial-load.png",
+        pdf: "assets/docs/reading/hibbeler/Hibbeler-05-axial-load.pdf"
       },
       {
-        title: "Ch. 8: Combined Loadings",
-        teaser: "Add stresses from every load case, but only while the response stays linear.",
-        figures: [
-          { src: "assets/img/reading/hibbeler/ch8-1.jpg", caption: "Stress components on an element of a pressure-vessel wall.", credit: "Figure from R. C. Hibbeler, Mechanics of Materials" },
-          { src: "assets/img/reading/hibbeler/ch8-2.jpg", caption: "Stress through the wall of a cylindrical vessel.", credit: "Figure from R. C. Hibbeler, Mechanics of Materials" }
-        ],
-        big_idea: "Most real members see several loads at once. As long as the response is linear and the geometry barely changes, stresses from axial load, bending, torsion and shear at a point can be found separately and added. Thin-walled pressure vessels are the standard example.",
-        surprised_me: "The thin-wall assumption is simple to check, and once it holds, the stress through the wall can be treated as uniform.",
-        in_practice: "Break combined loading into its basic cases, compute each at the critical point, superpose, then transform (Ch. 9) to get principal stresses.",
-        rules_of_thumb: [
-          "Thin-walled vessel formulas apply when the radius is at least 10× the wall thickness.",
-          "Superpose only when stress is linear in load and deformations are small."
-        ],
-        open_question: "At what radius-to-thickness ratio do hydraulic lines and accumulators need thick-wall theory?"
+        title: "Torsion",
+        chapter: "Ch 5",
+        caption: "Circular shafts, angle of twist, non-circular sections, thin-walled tubes and torsion past yield.",
+        sheet: "assets/img/reading/hibbeler-sheets/06-torsion.png",
+        pdf: "assets/docs/reading/hibbeler/Hibbeler-06-torsion.pdf"
       },
       {
-        title: "Ch. 9: Stress Transformation",
-        teaser: "The largest shear stress can act outside the plane you're analyzing.",
-        figures: [
-          { src: "assets/img/reading/hibbeler/ch9-1.jpg", caption: "Mohr's circle for plane stress.", credit: "Figure from R. C. Hibbeler, Mechanics of Materials" },
-          { src: "assets/img/reading/hibbeler/ch9-2.jpg", caption: "In-plane and absolute maximum shear stress, shown with three Mohr's circles.", credit: "Figure from R. C. Hibbeler, Mechanics of Materials" }
-        ],
-        big_idea: "The stress at a point looks different depending on how the element is oriented. Rotating it gives principal stresses (no shear), with maximum shear at 45° to them; Mohr's circle shows every orientation at once. Failure theories then compare that state with a simple tension test.",
-        surprised_me: "The largest shear stress isn't always in the plane you are looking at. When both in-plane principal stresses have the same sign, the absolute maximum shear acts out of plane and is larger than the in-plane value.",
-        in_practice: "Pick the failure theory by material. Ductile parts yield in shear: Tresca, or von Mises (distortion energy), where hydrostatic stress alone causes no yield. Brittle parts fracture on normal stress: Rankine when tension and compression behave alike, Mohr's criterion when they don't.",
-        rules_of_thumb: [
-          "Rotating the element by θ moves 2θ around Mohr's circle, in the same direction.",
-          "Check out-of-plane shear. *Holds when* the in-plane principal stresses share a sign.",
-          "Treat brittle failure theories as rough guides. *Holds because* fracture starts at microscopic flaws."
-        ],
-        open_question: "When does Tresca's extra conservatism over von Mises actually change a shaft design decision?"
+        title: "Bending · Part 1",
+        chapter: "Ch 6",
+        caption: "Shear and moment diagrams, the flexure formula, section properties and standard beam cases.",
+        sheet: "assets/img/reading/hibbeler-sheets/07-bending-part-1.png",
+        pdf: "assets/docs/reading/hibbeler/Hibbeler-07-bending-part-1.pdf"
       },
       {
-        title: "Ch. 10: Strain Transformation",
-        teaser: "A strain rosette on a free surface sits in plane stress, not plane strain.",
-        figures: [
-          { src: "assets/img/reading/hibbeler/ch10-1.jpg", caption: "A 45° strain-gauge rosette.", credit: "Figure from R. C. Hibbeler, Mechanics of Materials" },
-          { src: "assets/img/reading/hibbeler/ch10-2.jpg", caption: "A 60° strain-gauge rosette.", credit: "Figure from R. C. Hibbeler, Mechanics of Materials" }
-        ],
-        big_idea: "Strain transforms like stress, with its own principal values and Mohr's circle. Since strain is what gauges measure, this chapter links a test rig to stress: measure strains with a rosette, transform them, then use generalized Hooke's law to get stresses.",
-        surprised_me: "Plane strain and plane stress can't both hold unless Poisson's ratio is zero. A rosette on a free surface is in plane stress, not plane strain, even though it only measures in-plane strains.",
-        in_practice: "Use a three-gauge rosette (45° or 60°) on a free surface, transform to principal strains and convert to stress. Shear strain changes shape but not volume; volume change (dilation) comes only from normal strains, and the bulk modulus describes stiffness under hydrostatic load.",
-        rules_of_thumb: [
-          "The absolute maximum shear strain acts out of plane. *Holds when* the in-plane principal strains share a sign.",
-          "E, ν and G are linked: know two and you have the third. *Holds for* isotropic materials."
-        ],
-        open_question: "How do test engineers correct rosette readings for gauge misalignment on curved surfaces?"
+        title: "Bending · Part 2",
+        chapter: "Ch 6",
+        caption: "Unsymmetric, composite, reinforced-concrete, curved and inelastic bending.",
+        sheet: "assets/img/reading/hibbeler-sheets/08-bending-part-2.png",
+        pdf: "assets/docs/reading/hibbeler/Hibbeler-08-bending-part-2.pdf"
       },
       {
-        title: "Ch. 11: Design of Beams and Shafts",
-        teaser: "Size for bending first; shear rarely governs outside short beams and timber.",
-        figures: [
-          { src: "assets/img/reading/hibbeler/ch11-1.jpg", caption: "Stress trajectories in a loaded cantilever beam.", credit: "Figure from R. C. Hibbeler, Mechanics of Materials" }
-        ],
-        big_idea: "Beam design has an order: size for bending first using the section modulus, pick a section, then check shear. Shafts add torsion and fatigue: resolve the loads into two planes, combine the moments as vectors, build the torque diagram, and size the critical section with a failure theory.",
-        surprised_me: "Shear rarely governs, except in short beams with heavy point loads and in timber. Stress trajectories, the lines of principal stress that cross the neutral axis at 45°, matter mainly for brittle materials.",
-        in_practice: "For shafts, neglect transverse shear, combine bending and torsion at the worst section, and size with maximum shear stress (Tresca); then account for stress concentrations at keyways, couplings and shoulders. For tapered (non-prismatic) beams the flexure formula is still usable, but the shear formula is not.",
-        rules_of_thumb: [
-          "Size for bending, then check shear. *Holds for* long beams; reverse the priority for short, heavily loaded beams and timber.",
-          "Combine the two orthogonal bending moments as a vector sum before applying the flexure formula. *Holds for* round shafts."
-        ],
-        open_question: "How often is a fully stressed, variable-section beam worth the extra manufacturing cost over a prismatic one?"
+        title: "Transverse Shear",
+        chapter: "Ch 7",
+        caption: "Why beams carry shear, the shear formula, fasteners, shear flow and the shear center.",
+        sheet: "assets/img/reading/hibbeler-sheets/09-transverse-shear.png",
+        pdf: "assets/docs/reading/hibbeler/Hibbeler-09-transverse-shear.pdf"
       },
       {
-        title: "Ch. 12: Deflection of Beams and Shafts",
-        teaser: "The moment-area method turns deflection into geometry of the M/EI diagram.",
-        figures: [
-          { src: "assets/img/reading/hibbeler/ch12-1.jpg", caption: "Moment diagrams and elastic curves of loaded beams.", credit: "Figure from R. C. Hibbeler, Mechanics of Materials" },
-          { src: "assets/img/reading/hibbeler/ch12-2.jpg", caption: "Sign convention for load, shear and moment.", credit: "Figure from R. C. Hibbeler, Mechanics of Materials" }
-        ],
-        big_idea: "Deflection comes from integrating curvature (M/EI) with the boundary conditions. Several tools reach the same answer: direct integration, discontinuity functions for many loads in one expression, the moment-area method, and superposition from tables. The same tools solve statically indeterminate beams once compatibility is added.",
-        surprised_me: "The moment-area theorems turn deflection into geometry of the M/EI diagram: the change in slope equals its area, and the tangent offset equals its first moment. Splitting the diagram into one piece per load makes the centroid work easy.",
-        in_practice: "Use superposition with handbook cases for quick checks, and discontinuity functions when one expression has to cover many loads. For indeterminate beams, remove the redundants to get a stable primary beam, then write compatibility at each removed support (the force method).",
-        rules_of_thumb: [
-          "A pin stops displacement; a fixed support also stops rotation. That sets the boundary conditions.",
-          "Superposition holds when deflection is linear in load and the geometry barely changes.",
-          "The moment-area method assumes small slopes and bending-only deformation."
-        ],
-        open_question: "At what span-to-depth ratio does shear deflection stop being negligible?"
+        title: "Combined Loading · Design",
+        chapter: "Ch 8, 11",
+        caption: "Pressure vessels, superposed loads, the kern, and sizing beams and shafts.",
+        sheet: "assets/img/reading/hibbeler-sheets/10-combined-loading-design.png",
+        pdf: "assets/docs/reading/hibbeler/Hibbeler-10-combined-loading-design.pdf"
       },
       {
-        title: "Ch. 13: Buckling of Columns",
-        teaser: "Change pinned–pinned ends to fixed–free and the buckling load drops to a quarter.",
-        figures: [
-          { src: "assets/img/reading/hibbeler/ch13-1.jpg", caption: "Stable, neutral and unstable equilibrium around the bifurcation point.", credit: "Figure from R. C. Hibbeler, Mechanics of Materials" },
-          { src: "assets/img/reading/hibbeler/ch13-2.jpg", caption: "Effective length for different column supports.", credit: "Figure from R. C. Hibbeler, Mechanics of Materials" }
-        ],
-        big_idea: "A slender column fails by losing stability, not by overstressing. The critical load depends on stiffness (E), the smallest moment of inertia and the effective length, not on strength. Real columns are imperfect, so design moves to eccentric-load and empirical code formulas.",
-        surprised_me: "Changing the ends from pinned–pinned to fixed–free cuts the buckling load to a quarter. With an eccentric load, load and deflection are nonlinear, so loads can't be superposed: add them first, then compute, and apply any safety factor to the load, not the stress.",
-        in_practice: "Check buckling about the weak axis and use the effective length for the real end conditions. Classify the column by slenderness: long ones buckle elastically, intermediate ones buckle inelastically (tangent modulus), and short ones simply yield or crush.",
-        rules_of_thumb: [
-          "A column buckles about the principal axis with the least moment of inertia.",
-          "A fixed–free column carries a quarter of the pinned–pinned critical load. *Holds for* ideal end conditions.",
-          "Apply the safety factor to the load in the secant formula. *Holds because* stress is nonlinear in load."
-        ],
-        open_question: "How do design codes account for residual stresses from rolling and welding in their empirical column curves?"
+        title: "Stress & Strain Transformation",
+        chapter: "Ch 9–10",
+        caption: "Principal values, Mohr's circle, absolute maximum shear and strain rosettes.",
+        sheet: "assets/img/reading/hibbeler-sheets/11-transformation.png",
+        pdf: "assets/docs/reading/hibbeler/Hibbeler-11-transformation.pdf"
       },
       {
-        title: "Ch. 14: Energy Methods",
-        teaser: "A virtual load's work has no ½, because it is applied before the real loads.",
-        figures: [
-          { src: "assets/img/reading/hibbeler/ch14-1.jpg", caption: "A virtual unit load and the real loads on a truss.", credit: "Figure from R. C. Hibbeler, Mechanics of Materials" },
-          { src: "assets/img/reading/hibbeler/ch14-2.jpg", caption: "Virtual and real loads on a beam.", credit: "Figure from R. C. Hibbeler, Mechanics of Materials" }
-        ],
-        big_idea: "Work done by the loads is stored as strain energy, and that balance gives displacements without solving for the elastic curve. Conservation of energy handles a single load; virtual work and Castigliano's theorem extend it to any point and direction.",
-        surprised_me: "In virtual work the virtual load is applied in full before the real loads, so its work has no factor of ½, unlike strain energy. The method also has two faces: virtual forces express compatibility (to find displacements), and virtual displacements express equilibrium (to find forces).",
-        in_practice: "For a deflection at a point, place a unit virtual load there (a unit couple for slope), find the internal forces from it and from the real loads, and integrate. With Castigliano, add a dummy load, differentiate, then set it to zero if it wasn't real. For long beams, ignore shear energy.",
-        rules_of_thumb: [
-          "Bending energy dominates shear energy. *Holds for* long, slender beams.",
-          "Conservation of energy alone works only for one load, at its own point and in its own direction.",
-          "An impact estimate that assumes a rigid striker, no losses and a massless struck body is conservative.",
-          "Castigliano's theorem needs linear-elastic response at constant temperature."
-        ],
-        open_question: "How well does the impact-factor approach predict peak loads when the mass of the struck structure isn't negligible?"
+        title: "Deflection · Part 1",
+        chapter: "Ch 12",
+        caption: "The elastic curve by integration, Macaulay functions, moment-area and superposition.",
+        sheet: "assets/img/reading/hibbeler-sheets/12-deflection-part-1.png",
+        pdf: "assets/docs/reading/hibbeler/Hibbeler-12-deflection-part-1.pdf"
+      },
+      {
+        title: "Deflection · Part 2",
+        chapter: "Ch 12",
+        caption: "Indeterminate beams solved three ways, what redundancy buys, and shear deflection.",
+        sheet: "assets/img/reading/hibbeler-sheets/13-deflection-part-2.png",
+        pdf: "assets/docs/reading/hibbeler/Hibbeler-13-deflection-part-2.pdf"
+      },
+      {
+        title: "Buckling of Columns",
+        chapter: "Ch 13",
+        caption: "Euler load, effective length, inelastic buckling, the secant formula and eccentric loads.",
+        sheet: "assets/img/reading/hibbeler-sheets/14-buckling.png",
+        pdf: "assets/docs/reading/hibbeler/Hibbeler-14-buckling.pdf"
+      },
+      {
+        title: "Energy Methods",
+        chapter: "Ch 14",
+        caption: "Strain energy, impact, virtual work and Castigliano.",
+        sheet: "assets/img/reading/hibbeler-sheets/15-energy-methods.png",
+        pdf: "assets/docs/reading/hibbeler/Hibbeler-15-energy-methods.pdf"
+      },
+      {
+        title: "Trusses · Cables",
+        chapter: "Statics Ch 6",
+        caption: "Statics refresher: method of joints and sections, zero-force members and cables.",
+        sheet: "assets/img/reading/hibbeler-sheets/16-statics-trusses-cables.png",
+        pdf: "assets/docs/reading/hibbeler/Hibbeler-16-statics-trusses-cables.pdf"
       }
     ]
   },
