@@ -1119,7 +1119,18 @@
         document.body.classList.toggle("search-active", !!searchQuery);
         renderFsae();
         renderFeatured();
+        // A section with nothing to show steps aside when another one has a match.
+        const books = searchLibrary(searchQuery);
+        const inFsae = fsaeCars.some(matchesSearch);
+        const inFeatured = featured.some(matchesSearch);
+        const elsewhere = (mine) => !!searchQuery && !mine && (inFsae || inFeatured || books > 0);
+        const hide = (sel, on) => { const s = $(sel); if (s) s.classList.toggle("search-none", on); };
+        hide("#fsae", elsewhere(inFsae));
+        hide("#projects", elsewhere(inFeatured));
+        hide("#learnings", !!searchQuery && !books);
       };
+      // On a phone the box is just the magnifier, so a tap anywhere on it opens the field.
+      searchInput.parentNode.addEventListener("click", () => searchInput.focus());
       searchInput.addEventListener("input", (e) => {
         clearTimeout(debounceTimer);
         const val = e.target.value;
@@ -1441,8 +1452,50 @@
   // rendered by notes.js. A book with none just shows its credit; nothing is
   // invented for it.
   const chaptersOf = (l) => ((window.NOTES && window.NOTES[l.id]) || {}).chapters || [];
-  const coveredCount = (l) => chaptersOf(l).length;
   const bookCredit = (l) => [l.author, l.edition, l.year].filter(filled).map(esc).join(" · ");
+
+  /* ---- Paddock Library search: the nav search box also finds books by their notes ----
+     Covers the credit, takeaways, every chapter entry, and the text printed on each
+     note sheet (data/sheet-text.js). Words match from their start, punctuation aside. */
+  const searchNorm = (s) => String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const searchBlob = (parts) => " " + searchNorm(parts.filter(Boolean).join(" "));
+  const bookCards = new Map(); // book id -> its card
+  const bookHits = new Map(); // book id -> the chapters matching the current search
+  let libraryIndex = null;
+  // Returns how many books match, and shows only those.
+  function searchLibrary(query) {
+    libraryIndex = libraryIndex || (C.learnings || []).map((l) => ({
+      id: l.id,
+      own: searchBlob([l.title, l.topic, l.author, l.edition, l.year, l.why, l.summary, ...(l.takeaways || []), ...(l.ideas || [])]),
+      chapters: chaptersOf(l).map((c) => ({
+        chapter: c,
+        text: searchBlob([
+          c.title, c.chapter, c.caption, c.teaser, c.big_idea, c.surprised_me, c.in_practice, c.open_question,
+          ...(c.rules_of_thumb || []).map((r) => (r && typeof r === "object" ? `${r.rule || ""} ${r.holds || ""}` : r)),
+          ...(c.figures || (c.figure ? [c.figure] : [])).map((f) => f && f.caption),
+          (window.SHEET_TEXT || {})[c.sheet],
+        ]),
+      })),
+    }));
+    const q = searchNorm(query);
+    bookHits.clear();
+    let found = 0;
+    libraryIndex.forEach((b) => {
+      const hits = q ? b.chapters.filter((c) => c.text.includes(" " + q)).map((c) => c.chapter) : [];
+      const match = !query || hits.length > 0 || (!!q && b.own.includes(" " + q));
+      if (match && query) found += 1;
+      if (hits.length) bookHits.set(b.id, hits);
+      const card = bookCards.get(b.id);
+      if (!card) return;
+      card.hidden = !match;
+      const note = card.querySelector(".book-hits");
+      note.hidden = !hits.length;
+      note.textContent = hits.length
+        ? "Matches: " + hits.slice(0, 3).map((c) => c.title).join(", ") + (hits.length > 3 ? ` +${hits.length - 3} more` : "")
+        : "";
+    });
+    return found;
+  }
 
   // Open a book's page. The URL hash makes the page linkable (#reading/<book>).
   function openBook(l, tile) {
@@ -1541,22 +1594,31 @@
       list.innerHTML = rest.map((c) => window.NotesRender.chapterHtml(l.id, c)).join("");
       box.appendChild(list);
     }
+    // Opened from a search: outline the entries that matched and fade the others.
+    const hits = bookHits.get(l.id);
+    if (hits) {
+      const ids = new Set(hits.map((c) => `reading-${l.id}-${window.NotesRender.chapterSlug(c)}`));
+      box.classList.add("has-hits");
+      box.querySelectorAll(".sheet-card, .chapter").forEach((n) => n.classList.toggle("search-hit", ids.has(n.id)));
+    }
     return box;
   }
   (C.learnings || []).forEach((l) => {
     if (!window.NotesRender) return;
-    const n = coveredCount(l);
-    learningsGrid.appendChild(makeTile(`
+    const card = makeTile(`
       <div class="tile-image book-cover"><img src="${esc(l.image)}" alt="Cover of ${esc(l.title)}" loading="lazy"></div>
       <div class="tile-body">
         ${filled(l.topic) ? `<div class="book-topic">${esc(l.topic)}</div>` : ""}
         <h3>${esc(l.title)}</h3>
         ${bookCredit(l) ? `<div class="book-by">${bookCredit(l)}</div>` : ""}
         ${filled(l.why) ? `<p class="book-why">${esc(l.why)}</p>` : ""}
+        <p class="book-hits" hidden></p>
         <div class="book-foot">
           <span class="tile-cta">Open notes →</span>
         </div>
-      </div>`, (tile) => openBook(l, tile), "book-card"));
+      </div>`, (tile) => openBook(l, tile), "book-card");
+    bookCards.set(l.id, card);
+    learningsGrid.appendChild(card);
   });
   openFromHash();
 

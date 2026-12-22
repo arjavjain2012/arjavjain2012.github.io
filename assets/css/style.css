@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    Arjav Jain — Portfolio
    Design language: engineering-book blueprint — inspired by the deep navy,
    fine-line technical drawings, and coral title type of motorsport
@@ -484,9 +484,10 @@ button.stat-clickable .stat-label { text-decoration: underline dotted var(--text
 .project-filter-bar { margin: -8px 0 28px; }
 .search-empty { grid-column: 1 / -1; color: var(--text-faint); font-family: var(--mono); font-size: 13px; padding: 24px 0; text-align: center; }
 
-/* While a project search is active, hide every non-project section so the
-   FSAE and Featured Projects grids are the only thing on the page. */
-body.search-active main > section:not(#fsae):not(#projects),
+/* While a search is active, only the sections it searches stay on the page: FSAE,
+   Featured Projects and the Paddock Library. One with no match is hidden too. */
+body.search-active main > section:not(#fsae):not(#projects):not(#learnings),
+body.search-active main > section.search-none,
 body.search-active footer {
   display: none;
 }

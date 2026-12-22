@@ -26,6 +26,14 @@
 .book-foot { margin-top: auto; padding-top: 6px; display: flex; justify-content: flex-end; }
 .book-foot .tile-cta { margin: 0; padding: 0; }
 
+/* ---------- Search ---------- */
+.learnings-grid .tile[hidden], .book-hits[hidden] { display: none; }
+.book-hits { margin: 0; font-family: var(--mono); font-size: 11px; line-height: 1.55; color: var(--accent); }
+/* A book opened from a search: matching sheets and chapters stand out. */
+.book-detail.has-hits .sheet-card:not(.search-hit), .book-detail.has-hits .chapter:not(.search-hit) { opacity: 0.4; }
+.book-detail.has-hits .sheet-card:not(.search-hit):hover, .book-detail.has-hits .chapter:not(.search-hit):hover { opacity: 1; }
+.book-detail .sheet-card.search-hit, .book-detail .chapter.search-hit { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+
 /* ---------- Book page (modal) ---------- */
 .book-head { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; align-items: start; margin-bottom: 8px; }
 .book-hero { margin: 0; }
