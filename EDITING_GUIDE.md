@@ -208,7 +208,7 @@ date_read, big_idea, surprised_me, in_practice, rules_of_thumb, open_question,
 and optional `figures`: one or two images shown at the top of the chapter, and an optional one-line `teaser` shown under the title while collapsed). Each chapter is a drop-down: only its title shows until it is clicked. The field list is at the
 top of `data/notes.js`. Blank fields are hidden. A book with no chapters shows none, and a
 book's page can be opened directly with `#reading/<book id>`. Text is
-written in your own words. An entry can also be a full note sheet (`title`, `chapter`, `caption`, `sheet` preview image, `pdf`): a book made of these shows them as a picture grid, with the caption and the "Full size" and "PDF" links laid over each picture. Add `lead: true` to one sheet (the 00 reference sheet) to show it beside the book cover instead, with its caption alongside and click-to-enlarge. Hibbeler and GeoTol Pro use these; previews are in `assets/img/reading/hibbeler-sheets/` and `geotol-sheets/`, PDFs in `assets/docs/reading/hibbeler/` and `geotol/`.
+written in your own words. An entry can also be a full note sheet (`title`, `chapter`, `caption`, `sheet` preview image, `pdf`): a book made of these shows them as a picture grid, with the caption and the "Full size" and "PDF" links laid over each picture. Add `lead: true` to one sheet (the 00 reference sheet) to show it beside the book cover instead of in the grid. Hibbeler and GeoTol Pro use these; previews are in `assets/img/reading/hibbeler-sheets/` and `geotol-sheets/`, PDFs in `assets/docs/reading/hibbeler/` and `geotol/`.
 
 **Notebook pages.** A book can also link to a standalone notebook page styled like
 a OneNote page (the first one is `reading/total-competition.html`). To add one:

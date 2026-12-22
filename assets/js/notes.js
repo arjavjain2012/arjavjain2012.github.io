@@ -25,15 +25,12 @@
     ? `<li>${fmt(r.rule || "")}${has(r.holds) ? ` <span class="chapter-holds">Holds when: ${fmt(r.holds)}</span>` : ""}</li>`
     : `<li>${fmt(r)}</li>`;
 
-  // A full note sheet. In the grid, the caption and links are laid over the
-  // picture (like the FSAE sub-project cards). The `lead` sheet beside the cover
-  // keeps its caption alongside, and its picture enlarges on click (the site's
-  // image lightbox).
+  // A full note sheet: the picture, with its caption and links laid over it
+  // (like the FSAE sub-project cards).
   function sheetHtml(bookId, c) {
     const slug = chapterSlug(c);
-    const img = `<img src="${esc(c.sheet)}" alt="${esc((c.title || "") + " note sheet")}" width="1684" height="2380" loading="lazy">`;
-    return `<figure class="sheet-card${c.lead ? "" : " sheet-tile"}" id="reading-${esc(bookId)}-${esc(slug)}">
-      ${c.lead ? `<div class="sheet-zoom">${img}</div>` : img}
+    return `<figure class="sheet-card sheet-tile" id="reading-${esc(bookId)}-${esc(slug)}">
+      <img src="${esc(c.sheet)}" alt="${esc((c.title || "") + " note sheet")}" width="1684" height="2380" loading="lazy">
       <figcaption>
         <h3 class="sheet-title">${fmt(c.title || "")}</h3>
         ${has(c.chapter) ? `<span class="sheet-chapter">${esc(c.chapter)}</span>` : ""}

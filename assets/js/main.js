@@ -806,12 +806,12 @@
   // card (a zoom badge is added to the hero). Safe to call more than once on
   // the same content — each element is wired only once.
   function wireGalleryLightboxes(root) {
-    root.querySelectorAll(".gallery-item, .detail-hero, .chapter-fig, .sheet-zoom").forEach((fig) => {
+    root.querySelectorAll(".gallery-item, .detail-hero, .chapter-fig").forEach((fig) => {
       if (fig.dataset.zoomWired) return;
       const img = fig.querySelector("img");
       if (!img || /placeholder/.test(img.getAttribute("src") || "")) return;
       fig.dataset.zoomWired = "1";
-      if (["detail-hero", "chapter-fig", "sheet-zoom"].some((c) => fig.classList.contains(c))) fig.insertAdjacentHTML("beforeend", ZOOM_ICON_BADGE);
+      if (["detail-hero", "chapter-fig"].some((c) => fig.classList.contains(c))) fig.insertAdjacentHTML("beforeend", ZOOM_ICON_BADGE);
       fig.tabIndex = 0;
       fig.setAttribute("role", "button");
       fig.addEventListener("click", () => openImageLightbox(fig));

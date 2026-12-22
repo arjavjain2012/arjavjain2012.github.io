@@ -33,44 +33,33 @@
 .book-hero img { aspect-ratio: 7 / 10; width: 100%; object-fit: cover; background: var(--bg-raised); }
 .book-meta .detail-kicker { margin-top: 0; }
 .book-credit { margin: 0 0 14px; font-size: 15px; color: var(--text-dim); }
-/* A book with a lead sheet: cover on the left, the sheet on the right, and between them
-   the book's title (top) and the sheet's caption (bottom). The caption box joins the
-   sheet's left edge, so the two read and highlight as one panel. The sheet column is a
-   little wider than the cover's so both pictures end on the same line. */
-.book-head.has-lead { grid-template-columns: 220px minmax(0, 1fr) 222px; grid-template-rows: auto 1fr; gap: 0; margin-bottom: 0; }
-.book-head.has-lead .book-hero { grid-column: 1; grid-row: 1 / span 2; }
-.book-head.has-lead .book-meta { grid-column: 2; grid-row: 1; padding: 0 28px; }
-.book-head.has-lead .book-credit { margin-bottom: 0; }
-.book-lead, .book-lead .sheet-card { display: contents; }
-.book-lead .sheet-zoom { grid-column: 3; grid-row: 1 / span 2; align-self: start; border: 1px solid var(--line); background: var(--bg-raised); transition: border-color 0.15s; }
-.book-lead .sheet-card figcaption { grid-column: 2; grid-row: 2; align-self: end; justify-self: end; position: relative; max-width: 400px; margin: 0 -1px 0 28px; padding: 14px 16px; text-align: right; background: var(--bg-raised); border: 1px solid var(--line); border-right: 0; transition: border-color 0.15s; }
-.book-lead .sheet-actions { justify-content: flex-end; }
-.book-lead:hover .sheet-zoom, .book-lead:hover figcaption { border-color: var(--accent); }
+/* A book with a lead sheet: cover, title, then that sheet on the right. The sheet column
+   is a little wider than the cover's so both pictures end on the same line. */
+.book-head.has-lead { grid-template-columns: 220px minmax(0, 1fr) 222px; margin-bottom: 0; }
 .book-head.has-lead ~ .sheet-grid { margin-top: 24px; }
-/* Narrower windows: the title no longer fits above the caption, so it takes its own row. */
+/* The lead sheet is narrow here, so its overlay text is set smaller to fit. */
 @media (max-width: 860px) {
-  .book-head.has-lead { grid-template-columns: 170px minmax(0, 1fr) 172px; grid-template-rows: none; gap: 18px 0; }
-  .book-head.has-lead .book-meta { grid-column: 1 / -1; grid-row: 1; padding: 0; }
-  .book-head.has-lead .book-hero { grid-row: 2; }
-  .book-lead .sheet-zoom { grid-row: 2; }
-  .book-lead .sheet-card figcaption { grid-row: 2; margin-left: 18px; padding: 8px 10px; }
+  .book-head.has-lead { grid-template-columns: 170px minmax(0, 1fr) 172px; gap: 18px; }
+  .book-lead .sheet-tile figcaption { gap: 4px; padding: 8px; }
+  .book-lead .sheet-tile .sheet-title { font-size: 12.5px; }
+  .book-lead .sheet-tile .sheet-chapter { font-size: 10px; }
+  .book-lead .sheet-tile .sheet-caption { font-size: 11px; line-height: 1.35; }
+  .book-lead .sheet-tile .sheet-actions { gap: 4px; margin-top: 2px; }
+  .book-lead .sheet-tile .sheet-actions a { font-size: 10px; padding: 4px 5px; }
 }
-/* Tightest side-by-side widths: keep the caption no taller than the pictures. */
-@media (min-width: 621px) and (max-width: 700px) {
-  .book-lead .sheet-card figcaption { padding: 8px; gap: 4px; }
-  .book-lead .sheet-caption { font-size: 12px; line-height: 1.45; }
-  .book-lead .sheet-actions { gap: 5px; }
-  .book-lead .sheet-actions a { padding: 5px 6px; }
-}
-/* Phones: title, then cover and sheet side by side, with the caption joined under the sheet. */
+/* Phones: title first, then cover and sheet side by side. */
 @media (max-width: 620px) {
-  .book-head.has-lead { grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); gap: 0 12px; }
-  .book-head.has-lead .book-meta { margin-bottom: 14px; }
-  .book-head.has-lead .book-hero { grid-column: 1; grid-row: 2; align-self: start; width: auto; }
-  .book-lead .sheet-zoom { grid-column: 2; grid-row: 2; margin-bottom: -1px; border-bottom: 0; }
-  .book-lead .sheet-card figcaption { grid-column: 1 / -1; grid-row: 3; justify-self: stretch; position: static; max-width: none; margin: 0; padding: 12px; border-right: 1px solid var(--line); }
-  .book-lead:hover figcaption { border-right-color: var(--accent); }
+  .book-head.has-lead { grid-template-columns: minmax(0, 1fr) minmax(0, 1.011fr); gap: 14px 12px; }
+  .book-head.has-lead .book-meta { grid-column: 1 / -1; grid-row: 1; }
+  .book-head.has-lead .book-hero { grid-column: 1; grid-row: 2; width: auto; }
+  .book-head.has-lead .book-lead { grid-column: 2; grid-row: 2; }
   .book-head.has-lead ~ .sheet-grid { margin-top: 18px; }
+}
+/* The narrowest phones: the sheet goes full width under the cover, so its text fits. */
+@media (max-width: 360px) {
+  .book-head.has-lead { grid-template-columns: minmax(0, 1fr); }
+  .book-head.has-lead .book-hero { width: 170px; }
+  .book-head.has-lead .book-lead { grid-column: 1; grid-row: 3; }
 }
 
 /* ---------- Chapter entries ---------- */
@@ -112,9 +101,6 @@
 .sheet-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 30px; }
 .sheet-card { margin: 0; display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--bg-raised); transition: border-color 0.15s; }
 .sheet-card:hover { border-color: var(--accent); }
-.sheet-zoom { position: relative; cursor: zoom-in; border-bottom: 1px solid var(--line); }
-.sheet-zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.sheet-zoom img { display: block; width: 100%; height: auto; }
 .sheet-card figcaption { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 12px; }
 .sheet-title { margin: 0; font-family: var(--display); font-weight: 500; font-size: 15.5px; line-height: 1.3; }
 .sheet-chapter { font-family: var(--mono); font-size: 11px; color: var(--teal); }
@@ -122,7 +108,7 @@
 .sheet-actions { margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 8px; }
 .sheet-actions a { font-family: var(--mono); font-size: 11.5px; color: var(--accent); text-decoration: none; border: 1px solid var(--accent); border-radius: var(--radius); padding: 6px 10px; }
 .sheet-actions a:hover, .sheet-actions a:focus-visible { background: rgba(239, 122, 110, 0.12); outline: none; }
-/* Grid sheets: caption and links over the picture, on a see-through dark wash, as on the
+/* Each sheet: caption and links over the picture, on a see-through dark wash, as on the
    FSAE sub-project cards. Colours are fixed because the wash is dark in both themes. */
 .sheet-tile { position: relative; overflow: hidden; }
 .sheet-tile > img { display: block; width: 100%; height: auto; transition: transform 0.5s ease; }
