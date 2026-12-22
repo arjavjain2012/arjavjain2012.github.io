@@ -33,16 +33,34 @@
 .book-hero img { aspect-ratio: 7 / 10; width: 100%; object-fit: cover; background: var(--bg-raised); }
 .book-meta .detail-kicker { margin-top: 0; }
 .book-credit { margin: 0 0 14px; font-size: 15px; color: var(--text-dim); }
-/* A book with a lead sheet: cover, title, then the sheet at the cover's width on the right. */
-.book-head.has-lead { grid-template-columns: 220px minmax(0, 1fr) 220px; }
-.book-lead .sheet-card { width: 100%; }
-@media (max-width: 860px) { .book-head.has-lead { grid-template-columns: 170px minmax(0, 1fr) 170px; gap: 18px; } }
-/* Phones: cover and lead sheet side by side, title under the cover. */
+/* A book with a lead sheet: cover on the left, the sheet's picture on the right, and
+   between them the book's title (top) and the sheet's caption (bottom). The sheet column
+   is a little wider than the cover's so both pictures end on the same line. */
+.book-head.has-lead { grid-template-columns: 220px minmax(0, 1fr) 222px; grid-template-rows: auto 1fr; gap: 0 28px; margin-bottom: 0; }
+.book-head.has-lead .book-hero { grid-column: 1; grid-row: 1 / span 2; }
+.book-head.has-lead .book-meta { grid-column: 2; grid-row: 1; }
+.book-head.has-lead .book-credit { margin-bottom: 0; }
+.book-lead, .book-lead .sheet-card { display: contents; }
+.book-lead .sheet-zoom { grid-column: 3; grid-row: 1 / span 2; align-self: start; border: 1px solid var(--line); }
+.book-lead .sheet-zoom:hover { border-color: var(--accent); }
+.book-lead .sheet-card figcaption { grid-column: 2; grid-row: 2; align-self: end; padding: 14px 0 0; }
+.book-head.has-lead ~ .sheet-grid { margin-top: 24px; }
+/* Narrower windows: the title no longer fits above the caption, so it takes its own row. */
+@media (max-width: 860px) {
+  .book-head.has-lead { grid-template-columns: 170px minmax(0, 1fr) 172px; grid-template-rows: none; gap: 18px; }
+  .book-head.has-lead .book-meta { grid-column: 1 / -1; grid-row: 1; }
+  .book-head.has-lead .book-hero { grid-row: 2; }
+  .book-lead .sheet-zoom { grid-row: 2; }
+  .book-lead .sheet-card figcaption { grid-row: 2; padding: 0; }
+}
+/* Phones: cover and lead sheet side by side, then the title, then the sheet's caption. */
 @media (max-width: 620px) {
-  .book-head.has-lead { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; gap: 14px 12px; }
+  .book-head.has-lead { grid-template-columns: minmax(0, 1fr) minmax(0, 1.011fr); grid-template-rows: none; gap: 14px 12px; }
   .book-head.has-lead .book-hero { grid-column: 1; grid-row: 1; width: auto; }
-  .book-head.has-lead .book-meta { grid-column: 1; grid-row: 2; }
-  .book-head.has-lead .book-lead { grid-column: 2; grid-row: 1 / span 2; }
+  .book-head.has-lead .book-meta { grid-column: 1 / -1; grid-row: 2; }
+  .book-lead .sheet-zoom { grid-column: 2; grid-row: 1; }
+  .book-lead .sheet-card figcaption { grid-column: 1 / -1; grid-row: 3; padding: 0; }
+  .book-head.has-lead ~ .sheet-grid { margin-top: 18px; }
 }
 
 /* ---------- Chapter entries ---------- */
