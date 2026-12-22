@@ -33,33 +33,43 @@
 .book-hero img { aspect-ratio: 7 / 10; width: 100%; object-fit: cover; background: var(--bg-raised); }
 .book-meta .detail-kicker { margin-top: 0; }
 .book-credit { margin: 0 0 14px; font-size: 15px; color: var(--text-dim); }
-/* A book with a lead sheet: cover on the left, the sheet's picture on the right, and
-   between them the book's title (top) and the sheet's caption (bottom). The sheet column
-   is a little wider than the cover's so both pictures end on the same line. */
-.book-head.has-lead { grid-template-columns: 220px minmax(0, 1fr) 222px; grid-template-rows: auto 1fr; gap: 0 28px; margin-bottom: 0; }
+/* A book with a lead sheet: cover on the left, the sheet on the right, and between them
+   the book's title (top) and the sheet's caption (bottom). The caption box joins the
+   sheet's left edge, so the two read and highlight as one panel. The sheet column is a
+   little wider than the cover's so both pictures end on the same line. */
+.book-head.has-lead { grid-template-columns: 220px minmax(0, 1fr) 222px; grid-template-rows: auto 1fr; gap: 0; margin-bottom: 0; }
 .book-head.has-lead .book-hero { grid-column: 1; grid-row: 1 / span 2; }
-.book-head.has-lead .book-meta { grid-column: 2; grid-row: 1; }
+.book-head.has-lead .book-meta { grid-column: 2; grid-row: 1; padding: 0 28px; }
 .book-head.has-lead .book-credit { margin-bottom: 0; }
 .book-lead, .book-lead .sheet-card { display: contents; }
-.book-lead .sheet-zoom { grid-column: 3; grid-row: 1 / span 2; align-self: start; border: 1px solid var(--line); }
-.book-lead .sheet-zoom:hover { border-color: var(--accent); }
-.book-lead .sheet-card figcaption { grid-column: 2; grid-row: 2; align-self: end; padding: 14px 0 0; }
+.book-lead .sheet-zoom { grid-column: 3; grid-row: 1 / span 2; align-self: start; border: 1px solid var(--line); background: var(--bg-raised); transition: border-color 0.15s; }
+.book-lead .sheet-card figcaption { grid-column: 2; grid-row: 2; align-self: end; justify-self: end; position: relative; max-width: 400px; margin: 0 -1px 0 28px; padding: 14px 16px; text-align: right; background: var(--bg-raised); border: 1px solid var(--line); border-right: 0; transition: border-color 0.15s; }
+.book-lead .sheet-actions { justify-content: flex-end; }
+.book-lead:hover .sheet-zoom, .book-lead:hover figcaption { border-color: var(--accent); }
 .book-head.has-lead ~ .sheet-grid { margin-top: 24px; }
 /* Narrower windows: the title no longer fits above the caption, so it takes its own row. */
 @media (max-width: 860px) {
-  .book-head.has-lead { grid-template-columns: 170px minmax(0, 1fr) 172px; grid-template-rows: none; gap: 18px; }
-  .book-head.has-lead .book-meta { grid-column: 1 / -1; grid-row: 1; }
+  .book-head.has-lead { grid-template-columns: 170px minmax(0, 1fr) 172px; grid-template-rows: none; gap: 18px 0; }
+  .book-head.has-lead .book-meta { grid-column: 1 / -1; grid-row: 1; padding: 0; }
   .book-head.has-lead .book-hero { grid-row: 2; }
   .book-lead .sheet-zoom { grid-row: 2; }
-  .book-lead .sheet-card figcaption { grid-row: 2; padding: 0; }
+  .book-lead .sheet-card figcaption { grid-row: 2; margin-left: 18px; padding: 8px 10px; }
 }
-/* Phones: cover and lead sheet side by side, then the title, then the sheet's caption. */
+/* Tightest side-by-side widths: keep the caption no taller than the pictures. */
+@media (min-width: 621px) and (max-width: 700px) {
+  .book-lead .sheet-card figcaption { padding: 8px; gap: 4px; }
+  .book-lead .sheet-caption { font-size: 12px; line-height: 1.45; }
+  .book-lead .sheet-actions { gap: 5px; }
+  .book-lead .sheet-actions a { padding: 5px 6px; }
+}
+/* Phones: title, then cover and sheet side by side, with the caption joined under the sheet. */
 @media (max-width: 620px) {
-  .book-head.has-lead { grid-template-columns: minmax(0, 1fr) minmax(0, 1.011fr); grid-template-rows: none; gap: 14px 12px; }
-  .book-head.has-lead .book-hero { grid-column: 1; grid-row: 1; width: auto; }
-  .book-head.has-lead .book-meta { grid-column: 1 / -1; grid-row: 2; }
-  .book-lead .sheet-zoom { grid-column: 2; grid-row: 1; }
-  .book-lead .sheet-card figcaption { grid-column: 1 / -1; grid-row: 3; padding: 0; }
+  .book-head.has-lead { grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); gap: 0 12px; }
+  .book-head.has-lead .book-meta { margin-bottom: 14px; }
+  .book-head.has-lead .book-hero { grid-column: 1; grid-row: 2; align-self: start; width: auto; }
+  .book-lead .sheet-zoom { grid-column: 2; grid-row: 2; margin-bottom: -1px; border-bottom: 0; }
+  .book-lead .sheet-card figcaption { grid-column: 1 / -1; grid-row: 3; justify-self: stretch; position: static; max-width: none; margin: 0; padding: 12px; border-right: 1px solid var(--line); }
+  .book-lead:hover figcaption { border-right-color: var(--accent); }
   .book-head.has-lead ~ .sheet-grid { margin-top: 18px; }
 }
 
